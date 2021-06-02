@@ -34,7 +34,7 @@ The Portage project began in the fall of 2004, and had produced a working baseli
 
 Translation is done in two passes: in the first pass (which is called ''decoding''), a small set of information sources is used to generate a short ''N-best'' list of highly-probable target sentences. In a second pass called ''rescoring'', a larger set of information sources is applied to choose the final output. Here is a  diagram illustrating the translation of a single source-language sentence:
 
-overview_translate.gif
+![overview_translate](https://user-images.githubusercontent.com/7314973/120511423-690f7c80-c398-11eb-84a5-e13aa57e522c.gif)
 
 By following the black arrows around the edge of this diagram step by step, one can see how a single, target-language translation is generated. The box marked ''preprocessor'' cleans up and standardizes the source-language input in a way that is language-dependent. For instance, in the case of French input, the preprocessor converts all words to lower-case and splits units like ''l'homme'' into ''l' homme''; in the case of Chinese input, it splits continuous sequences of Chinese characters into Chinese words delimited by whitespace. See
 [TextProcessing](PORTAGE_sharedTextProcessing) for a description of these steps and related file formats.
