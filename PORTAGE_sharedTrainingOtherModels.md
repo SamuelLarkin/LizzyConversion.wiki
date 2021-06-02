@@ -28,7 +28,7 @@ Next: TightlyPackedTries
 Training translation models is done in two steps: first train IBM models
 in both directions, then generate phrase tables using the models. Assuming
 the current directory contains a set of files named `file*_fr.al` and
-`file*_en.al` containing [AlignedText#AlignedText,](PORTAGE_sharedFileFormats) the following is a basic training process:
+`file*_en.al` containing [AlignedText#AlignedText](PORTAGE_sharedFileFormats), the following is a basic training process:
 |   train_ibm -v  -s ibm1.fr_given_en.gz ibm2.fr_given_en.gz file* \
 |      >& log.train_ibm.fr_given_en
 |   train_ibm -vr -s ibm1.en_given_fr.gz ibm2.en_given_fr.gz file* \
