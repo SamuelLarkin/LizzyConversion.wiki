@@ -26,7 +26,9 @@ This is a cleaning step to convert raw text into a normalized
 [PlainText#PlainText](PORTAGE_sharedFileFormats) format that later steps can handle. Preprocessing tends to be specific to each corpus, so if you need to preprocess a new corpus you will probably have to write your own program, but you can use the ones below as examples.
 
 The first and most important preprocessing step is to clean up UTF-8 text of many source of noise that are common. We wrote a script to do so: `clean-utf8-text.pl`, which we call automatically in our [tmx_prepro](TMXProcessing) module and in the default `preprocess_plugin` used by Portage''''''Live.
-|   clean-utf8-text.pl < in.raw > in.clean
+```bash
+clean-utf8-text.pl < in.raw > in.clean
+```
 will remove control characters and normalize spaces and hyphens for better processing by the rest of the PORTAGE shared suite.
 
 Some older sample preprocessing scripts are still available, for extracting text from very specific formats we've dealt with in the past: `prep-hans.pl`, `prep-hans-html.pl`, `prep-and-tok-europarl.pl`. They can be used as examples to write scripts adapted to your own data, but they are very old and handle only latin-1 encoded text, while we now require utf-8.
@@ -40,8 +42,10 @@ If your corpus exists as a complex collection of documents in various formats, y
 Tokenizing converts [PlainText#PlainText](PORTAGE_sharedFileFormats) into 
 [TokenizedText#TokenizedText](PORTAGE_sharedFileFormats) by splitting running text into whitespace-separated tokens, and identifying sentence boundaries. For English and French, this mostly means separating punctuation from words.
 Example (English/French encoded in utf-8):
-|   utokenize.pl -lang=en hans-file_en.txt hans-file_en.tok
-|   utokenize.pl -lang=fr hans-file_fr.txt hans-file_fr.tok
+```bash
+utokenize.pl -lang=en hans-file_en.txt hans-file_en.tok
+utokenize.pl -lang=fr hans-file_fr.txt hans-file_fr.tok
+```
 
 The tokenizer knows English, French, Spanish and Danish, but it might do an acceptable job in some other European languages where tokenization is sufficiently similar, especially if separating the punctuation marks is all that is required.
 
@@ -57,7 +61,9 @@ Example using Moore's aligner (not supplied with PORTAGE shared):
    moore-aligner.pl dir-containing-tokenized-files
 
 Example (English/French in any encoding) using our simple sentence aligner:
-|   ssal hans_fr.tok hans_en.tok
+```bash
+ssal hans_fr.tok hans_en.tok
+```
 
 Our simple sentence aligner, `ssal`, can run in two modes: 1) using the plain Gale+Church length-based model, or 2) using IBM word alignment models.  The first mode is fastest and works well on clean data.  Using IBM models involves working in two passes, but can increase the accuracy of the alignment.  See `ssal -H` for details on using the multi-pass approach with IBM models.
 
@@ -74,9 +80,13 @@ See `ssal -h` and `ssal -H` for more information.
 Applied to tokenized text, e.g., to avoid treating ''the'' and ''The'' as different words.  This is usually done in order to reduce data sparseness.
 
 Example for utf-8 data:
-|   lc-utf8.pl file.tok file.lc
+```bash
+lc-utf8.pl file.tok file.lc
+```
 or, if you have ICU:
-|   utf8_casemap file.tok file.lc
+```bash
+utf8_casemap file.tok file.lc
+```
 
 ### Marking Up
 

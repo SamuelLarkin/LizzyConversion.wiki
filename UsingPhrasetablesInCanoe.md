@@ -44,9 +44,13 @@ are the possibilities:
         * if not, backward weights are applied to forward probabilities
 
 Each line in a forward phrase table follows this format:
-| target ||| source ||| p(target|source)
+```bash
+target ||| source ||| p(target|source)
+```
 Each line in a backward phrase table follows this format:
-| source ||| target ||| p(source|target)
+```bash
+source ||| target ||| p(source|target)
+```
 
 ### Multi-prob phrase tables
 
@@ -74,13 +78,17 @@ If multiple multi-prob phrase tables are used together, each table provides its 
 If one table is missing a phrase pair that is provided by another, the table where it's missing is presumed to have provided it with epsilon probability, as specified by the `-ttable-log-zero` option (by default, we set log(epsilon) = -18).
 
 Each line in a multi-prob phrase table follows this format, where `s` is the source phrase and `t` is the target phrase:
-| s ||| t ||| P_1(s|t) .. P_n(s|t) P_1(t|s) .. P_n(t|s)
+```bash
+s ||| t ||| P_1(s|t) .. P_n(s|t) P_1(t|s) .. P_n(t|s)
+```
 
 ### Adirectional scores ("4th column")
 
 Multi-prob phrase tables normally have three columns, as shown above.
 As documented in `canoe -h`, they can also include a "4th column" with adirectional scores:
-| s ||| t ||| P_1(s|t) ... P_1(t|s) ... ||| A_1(s,t) .. A_m(s,t)
+```bash
+s ||| t ||| P_1(s|t) ... P_1(t|s) ... ||| A_1(s,t) .. A_m(s,t)
+```
 
 These scores are separate models whose weights are set using the `-weight-a` or `-atm` option to canoe.  Their presence does not affect how pruning is performed or how the forward and backward scores are interpreted.
 

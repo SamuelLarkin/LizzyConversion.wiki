@@ -8,8 +8,10 @@ Next: [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
 The command `canoe -h` describes how to run the decoder. Here we assume you already trained your models and tuned them, with the results of `tune.py` available in model file `canoe.ini.cow`.
 
 If you are translating French text that is already preprocessed, sentence-split and tokenized, say `test_fr.tok`, into English, this command does the decoding step:
-|   canoe-escapes.pl -add text_fr.tok text_fr.rule
-|   canoe -f canoe.ini < text_fr.rule > text_en.out
+```bash
+canoe-escapes.pl -add text_fr.tok text_fr.rule
+canoe -f canoe.ini < text_fr.rule > text_en.out
+```
 
 See UsingPhrasetablesInCanoe for more information on using multiple phrasetables in canoe.
 

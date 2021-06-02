@@ -25,19 +25,23 @@ Most of the new algorithms follow a similar batch-decode/batch-optimize loop, bu
 The `tune.py` script takes a marked-up version of the src, `dev1_ch.rules`, and a set of files `dev1_en.ref[123]` containing tokenized reference translations, as well as an input `canoe.ini` file indicating what decoder features and options are to be used, and produces `canoe.ini.cow` file with the best weights founds.
 
 Ideally, you should use the framework to invoke `tune.py`, but here is a minimalist example using lattice MIRA, the recommended algorithm:
-|   cat > canoe.ini
-|   [ttable-limit] 30
-|   [distortion-limit] 7
-|   [ttable-multi-prob] phrases.fr2en
-|   [lmodel-file] lm.en
-|   [use-ftm]
-|   ^D
-|   canoe-escapes.pl -add dev1_fr.tok dev1_fr.rule
-|   tune.py -v -f canoe.ini -o canoe.ini.cow -a lmira -c 1 -p 4
-|      dev1_ch.rule dev1_en.ref1 dev1_en.ref2 dev1_en.ref3 >& log.lmira
+```bash
+cat > canoe.ini
+[ttable-limit] 30
+[distortion-limit] 7
+[ttable-multi-prob] phrases.fr2en
+[lmodel-file] lm.en
+[use-ftm]
+^D
+canoe-escapes.pl -add dev1_fr.tok dev1_fr.rule
+tune.py -v -f canoe.ini -o canoe.ini.cow -a lmira -c 1 -p 4
+   dev1_ch.rule dev1_en.ref1 dev1_en.ref2 dev1_en.ref3 >& log.lmira
+bash
 
 To use a TPPT instead of `TMText` translation tables, replace the `[ttable-multi-prob]` line by this line:
-|   [ttable-tppt] phrases.fr2en.tppt
+```bash
+[ttable-tppt] phrases.fr2en.tppt
+```
 
 Notes about using `tune.py`:
 
@@ -86,78 +90,86 @@ The recommended way to train a rescoring model is to use the `rescore.py` script
 * Additional features not in the "small" set are specified using the syntax described by `rescore_train -h`.  Any of the features listed by `rescore_train -H` may be used.  All features will be generated in parallel by `rescore.py` using `gen-features-parallel.sh`.  Expensive features will be divided into several "horizontal" blocks for parallelization, while cheap ones won't be.
 
 Here is an example of creating a rescoring model file `rescore-model` for `rescore.py`, assuming an optimized canoe configuration file `canoe.ini.cow` output from `tune.py`. The first step is to encode features in the "small" set:
-| > configtool rescore-model:ffvals canoe.ini.cow > rescore-model
-|
-| > cat rescore-model
-| FileFF:ffvals,1 0.2
-| FileFF:ffvals,2 -0.6
-| FileFF:ffvals,3 1
-| FileFF:ffvals,4 0.5
-| FileFF:ffvals,5 0.3
+```bash
+> configtool rescore-model:ffvals canoe.ini.cow > rescore-model
+
+> cat rescore-model
+FileFF:ffvals,1 0.2
+FileFF:ffvals,2 -0.6
+FileFF:ffvals,3 1
+FileFF:ffvals,4 0.5
+FileFF:ffvals,5 0.3
+```
 
 In this case, the "small" set consists of 4 features. Appending 6 additional features gives the following "large" model:
-| FileFF:ffvals,1 0.2
-| FileFF:ffvals,2 -0.6
-| FileFF:ffvals,3 1
-| FileFF:ffvals,4 0.5
-| FileFF:ffvals,5 0.3
-| IBM1TgtGivenSrc:ibm1.en_given_fr
-| IBM1SrcGivenTgt:ibm1.fr_given_en
-| IBM2TgtGivenSrc:ibm2.en_given_fr 
-| IBM2SrcGivenTgt:ibm2.fr_given_en 
-| HMMTgtGivenSrc:hmm.tgt_given_src
-| HMMSrcGivenTgt:hmm.src_given_tgt
-| HMMVitTgtGivenSrc:hmm.tgt_given_src
-| HMMVitSrcGivenTgt:hmm.src_given_tgt
-| IBM1WTransTgtGivenSrc:ibm2.en_given_fr
-| IBM1WTransSrcGivenTgt:ibm2.fr_given_en
-| IBM1DeletionTgtGivenSrc:ibm1.en_given_fr#0.2
-| IBM1DeletionSrcGivenTgt:ibm1.fr_given_en#0.2
-| nbestWordPostLev:1#<ffval-wts>#<pfx>
-| nbestWordPostTrg:1#<ffval-wts>#<pfx>
-| nbestWordPostSrc:1#<ffval-wts>#<pfx>
-| nbestPhrasePostSrc:1#<ffval-wts>#<pfx>
-| nbestPhrasePostTrg:1#<ffval-wts>#<pfx>
-| nbestNgramPost:3#1#<ffval-wts>#<pfx>
-| nbestSentLenPost:1#<ffval-wts>#<pfx>
-| NgramFF:big-lm.en
-| LengthFF
-| ParMismatch
-| QuotMismatch:fe
+```bash
+FileFF:ffvals,1 0.2
+FileFF:ffvals,2 -0.6
+FileFF:ffvals,3 1
+FileFF:ffvals,4 0.5
+FileFF:ffvals,5 0.3
+IBM1TgtGivenSrc:ibm1.en_given_fr
+IBM1SrcGivenTgt:ibm1.fr_given_en
+IBM2TgtGivenSrc:ibm2.en_given_fr 
+IBM2SrcGivenTgt:ibm2.fr_given_en 
+HMMTgtGivenSrc:hmm.tgt_given_src
+HMMSrcGivenTgt:hmm.src_given_tgt
+HMMVitTgtGivenSrc:hmm.tgt_given_src
+HMMVitSrcGivenTgt:hmm.src_given_tgt
+IBM1WTransTgtGivenSrc:ibm2.en_given_fr
+IBM1WTransSrcGivenTgt:ibm2.fr_given_en
+IBM1DeletionTgtGivenSrc:ibm1.en_given_fr#0.2
+IBM1DeletionSrcGivenTgt:ibm1.fr_given_en#0.2
+nbestWordPostLev:1#<ffval-wts>#<pfx>
+nbestWordPostTrg:1#<ffval-wts>#<pfx>
+nbestWordPostSrc:1#<ffval-wts>#<pfx>
+nbestPhrasePostSrc:1#<ffval-wts>#<pfx>
+nbestPhrasePostTrg:1#<ffval-wts>#<pfx>
+nbestNgramPost:3#1#<ffval-wts>#<pfx>
+nbestSentLenPost:1#<ffval-wts>#<pfx>
+NgramFF:big-lm.en
+LengthFF
+ParMismatch
+QuotMismatch:fe
+```
 The `IBM` features require that IBM model files `ibm2.en_given_fr`, etc. (or .gz compressed versions) exist in the current directory (a path relative to the current directory could also be used).  Similarly, the `NgramFF` feature requires that an n-gram language model file `big-lm.en` exists.  The `nbest` features require the decoder weights and the prefix of all intermediate files - `rescore.py` substitutes them in for the special tokens `<ffvals-wts>` and `<pfx>` automatically.
 
 Assuming that the source file is called `dev2_fr.tok`, the source file containing rule-based translations is `dev2_fr.rule`, and the reference files are called `dev2_en.ref*`, `rescore.py` can be run like this:
-| rescore.py -train -v --nbest-size 1000 -f canoe.ini.cow -msrc dev2_fr.rule \
-|    rescore-model dev2_fr.tok dev2_en.ref* >& log.rescore
+```bash
+rescore.py -train -v --nbest-size 1000 -f canoe.ini.cow -msrc dev2_fr.rule \
+   rescore-model dev2_fr.tok dev2_en.ref* >& log.rescore
+```
 The learned weights are put into `rescore-model.rat`:
-| FileFF:ffvals,1 0.01057143323
-| FileFF:ffvals,2 0.1320968121
-| FileFF:ffvals,3 0.00924924016
-| FileFF:ffvals,4 -0.003593659261
-| FileFF:ffvals,5 0.03378163235
-| IBM1TgtGivenSrc:ibm1.en_given_fr 0.008430841379
-| IBM1SrcGivenTgt:ibm1.fr_given_en 0.06629669666
-| IBM2TgtGivenSrc:ibm2.en_given_fr -0.005373505875
-| IBM2SrcGivenTgt:ibm2.fr_given_en 0.01150755864
-| HMMTgtGivenSrc:hmm.tgt_given_src 0.02386927834
-| HMMSrcGivenTgt:hmm.src_given_tgt 0.12385729353
-| HMMVitTgtGivenSrc:hmm.tgt_given_src -0.03726194853
-| HMMVitSrcGivenTgt:hmm.src_given_tgt 0.1389626143
-| IBM1WTransTgtGivenSrc:ibm2.en_given_fr 0.1470945776
-| IBM1WTransSrcGivenTgt:ibm2.fr_given_en 1
-| IBM1DeletionTgtGivenSrc:ibm1.en_given_fr#0.2 -0.6528998613
-| IBM1DeletionSrcGivenTgt:ibm1.fr_given_en#0.2 -0.2944137752
-| nbestWordPostLev:1#<ffval-wts>#<pfx> 0.0276774019
-| nbestWordPostTrg:1#<ffval-wts>#<pfx> 0.007647737861
-| nbestWordPostSrc:1#<ffval-wts>#<pfx> -0.02277778275
-| nbestPhrasePostSrc:1#<ffval-wts>#<pfx> 0.00322932424
-| nbestPhrasePostTrg:1#<ffval-wts>#<pfx> -0.03512396291
-| nbestNgramPost:3#1#<ffval-wts>#<pfx> -0.006613836158
-| nbestSentLenPost:1#<ffval-wts>#<pfx> 0.9998786
-| NgramFF:big-lm.en 0.2519059479
-| LengthFF -0.0257593058
-| ParMismatch 0.0007744894247
-| QuotMismatch:fe -0.0718164444
+```bash
+FileFF:ffvals,1 0.01057143323
+FileFF:ffvals,2 0.1320968121
+FileFF:ffvals,3 0.00924924016
+FileFF:ffvals,4 -0.003593659261
+FileFF:ffvals,5 0.03378163235
+IBM1TgtGivenSrc:ibm1.en_given_fr 0.008430841379
+IBM1SrcGivenTgt:ibm1.fr_given_en 0.06629669666
+IBM2TgtGivenSrc:ibm2.en_given_fr -0.005373505875
+IBM2SrcGivenTgt:ibm2.fr_given_en 0.01150755864
+HMMTgtGivenSrc:hmm.tgt_given_src 0.02386927834
+HMMSrcGivenTgt:hmm.src_given_tgt 0.12385729353
+HMMVitTgtGivenSrc:hmm.tgt_given_src -0.03726194853
+HMMVitSrcGivenTgt:hmm.src_given_tgt 0.1389626143
+IBM1WTransTgtGivenSrc:ibm2.en_given_fr 0.1470945776
+IBM1WTransSrcGivenTgt:ibm2.fr_given_en 1
+IBM1DeletionTgtGivenSrc:ibm1.en_given_fr#0.2 -0.6528998613
+IBM1DeletionSrcGivenTgt:ibm1.fr_given_en#0.2 -0.2944137752
+nbestWordPostLev:1#<ffval-wts>#<pfx> 0.0276774019
+nbestWordPostTrg:1#<ffval-wts>#<pfx> 0.007647737861
+nbestWordPostSrc:1#<ffval-wts>#<pfx> -0.02277778275
+nbestPhrasePostSrc:1#<ffval-wts>#<pfx> 0.00322932424
+nbestPhrasePostTrg:1#<ffval-wts>#<pfx> -0.03512396291
+nbestNgramPost:3#1#<ffval-wts>#<pfx> -0.006613836158
+nbestSentLenPost:1#<ffval-wts>#<pfx> 0.9998786
+NgramFF:big-lm.en 0.2519059479
+LengthFF -0.0257593058
+ParMismatch 0.0007744894247
+QuotMismatch:fe -0.0718164444
+```
 
 Here are some detailed notes on using `rescore.py`:
 

@@ -23,23 +23,29 @@ Once you've extracted a parallel corpus from your TMX file, see [TextProcessing]
 ### Convert your TMX to UTF-8
 
 If your TMX in is UTF-16 encoding, first convert it to UTF-8 so that our tools can read it:
-| iconv -c -f UTF-16 -t UTF-8 < TransMem.tmx.utf16 > TransMem.tmx
+```bash
+iconv -c -f UTF-16 -t UTF-8 < TransMem.tmx.utf16 > TransMem.tmx
+```
 
 ### Perform extraction
 To extract your corpus (in UTF-8 encoding) from your TMX, say `TransMem.tmx`, which contains segments in, say, EN-US & FR-CA, do the following:
 
-| tmx2lfl.pl -verbose -output=output_prefix -txt=.txt TransMem.tmx
+```bash
+tmx2lfl.pl -verbose -output=output_prefix -txt=.txt TransMem.tmx
+```
 where:
 1. -output is your output file prefix;
 1. -txt, if specified, triggers outputting a text-only parallel corpus;
 1. `TransMem.tmx` is your TMX file or files.
 
 If you used the "-txt" option as shown above, you will get these five files as your output:
-| output_prefix.EN-US
-| output_prefix.EN-US.txt
-| output_prefix.FR-CA
-| output_prefix.FR-CA.txt
-| output_prefix.id
+```bash
+output_prefix.EN-US
+output_prefix.EN-US.txt
+output_prefix.FR-CA
+output_prefix.FR-CA.txt
+output_prefix.id
+```
 
 If you didn't use the "-txt" option, you will only get the three files without the ".txt" extension as output.
 
@@ -53,16 +59,24 @@ If you have segments for more than two languages in your TMX, you will need to s
 To find the language identifiers:
 
 If the input TMX file is in UTF-16, then do: 
-| iconv -f UTF-16 -t UTF-8 TransMem.tmx | grep -m10 'xml:lang' | sort | uniq
+```bash
+iconv -f UTF-16 -t UTF-8 TransMem.tmx | grep -m10 'xml:lang' | sort | uniq
+```
 Or, if it is in UTF-8 or ascii, do: 
-| grep -m10 'xml:lang' | sort | uniq
+```bash
+grep -m10 'xml:lang' | sort | uniq
+```
 You should get two or more lines like these (note down the two language tags you want to keep, you will need them to extract your corpus from your tmx): 
-| <tuv xml:lang="EN-US">
-| <tuv xml:lang="FR-CA">
+```bash
+<tuv xml:lang="EN-US">
+<tuv xml:lang="FR-CA">
+```
 
 Performing the extraction is the same as previously but you will need to specify which source and target identifiers to use.  (For this program, there is no special semantics to "source" and "target", you can arbitrarily assign either language to either option.)
 
-| tmx2lfl.pl -verbose -output=output_prefix -txt=.txt -src=EN-US -tgt=FR-CA TransMem.tmx
+```bash
+tmx2lfl.pl -verbose -output=output_prefix -txt=.txt -src=EN-US -tgt=FR-CA TransMem.tmx
+```
 where:
 1. -output is your output file prefix;
 1. -src specifies your source language identifier;
@@ -83,9 +97,11 @@ The TMX specification can be found here:
 * TMX Specification: https://www.gala-global.org/tmx-14b
 * Official TMX page: https://www.gala-global.org/resources/industry-standards
 
-|   TMX is XML-compliant.  [...]  However, a "valid" TMX file must
-|   conform to the TMX DTD, and any suspicious TMX file should be
-|   verified against the TMX DTD using a validating XML parser.
+```bash
+TMX is XML-compliant.  [...]  However, a "valid" TMX file must
+conform to the TMX DTD, and any suspicious TMX file should be
+verified against the TMX DTD using a validating XML parser.
+```
 The TMX DTD can be found here: [tmx14.dtd.](https://www.gala-global.org/sites/default/files/uploads/pdfs/tmx14%20%281%29.dtd)
 
 ### XML Specification
@@ -93,12 +109,14 @@ The TMX DTD can be found here: [tmx14.dtd.](https://www.gala-global.org/sites/de
 Following the XML specification, your TMX should not contain non-printing characters.
 [XML_Valid_Char](http://www.w3.org/TR/1998/REC-xml-19980210.html#NT-Char)
 
-|   Legal characters are tab, carriage return, line feed, and the
-|   legal graphic characters of Unicode and ISO/IEC 10646.
-|   Character Range   /* any Unicode character, excluding the
-|   surrogate blocks, FFFE, and FFFF. */
-|   [2] Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] |
-|   [#x10000-#x10FFFF]
+```bash
+Legal characters are tab, carriage return, line feed, and the
+legal graphic characters of Unicode and ISO/IEC 10646.
+Character Range   /* any Unicode character, excluding the
+surrogate blocks, FFFE, and FFFF. */
+[2] Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] |
+[#x10000-#x10FFFF]
+```
 
 ### Validating your TMX
 
@@ -106,12 +124,16 @@ You should validate your TMX files.  At the time of writing, the current DTD for
 [tmx14.dtd](http://www.lisa.org/fileadmin/standards/tmx1.4/tmx14.dtd.txt)
 
 Obtain tmx14.dtd:
-| curl -o tmx14.dtd -k https://www.gala-global.org/sites/default/files/uploads/pdfs/tmx14%20%281%29.dtd
+```bash
+curl -o tmx14.dtd -k https://www.gala-global.org/sites/default/files/uploads/pdfs/tmx14%20%281%29.dtd
+```
 
 (If you don't have `curl`, try `wget -O tmx14.dtd http...` instead.)
 
 Validate that your TMX file is "well-formed":
-| xmllint --noout --valid TransMem.tmx
+```bash
+xmllint --noout --valid TransMem.tmx
+```
 If xmllint returns any warnings, fix them before retrying tmx2lfl.pl.
 
 // Explains perl's xml.

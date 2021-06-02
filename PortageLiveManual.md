@@ -40,9 +40,13 @@ The `PortageLive` directory on the CD contains the files and scripts you need to
 If you use virtual machines to deploy your translation servers, you want to minimize the size of the software installed on each one.  Most of the PORTAGE shared software is only needed while you're training models, so the runtime software structure is much smaller.
 
 In `PortageLive/bin`, you can run
-|   make
+```bash
+make
+```
 or
-|   make DO_EXTERNAL_LIBS=1
+```bash
+make DO_EXTERNAL_LIBS=1
+```
 to assemble the PORTAGE shared runtime software layout.  (The second variant tells make to try to gather the shared libraries too.)  First, however, you have to have installed PORTAGE shared and configured your environment as you would to run the software, i.e., by sourcing `SETUP.bash`, as described in `INSTALL`.  
 The `Makefile` in `PortageLive/bin` finds the programs where they are installed and copies them into the appropriate structure for installation on the Portage''''Live translation server.  See the `README` file there for help with issues that might arise with `.so` files (shared libraries).
 
@@ -52,20 +56,28 @@ This is the standard mechanism for building RPM''''s, and it is helpful as a sta
 #### Trained models layout
 
 Again, many of the files created while you train a system are not needed on the translation server itself, so here we assemble the minimal set of files from the framework to actually perform translation.  The `portageLive` target in the framework is intended to assist you in doing so.  From your copy of the framework directory where you trained models, run 
-|   make portageLive
+```bash
+make portageLive
+```
 You will see the models being converted to the right format for the runtime translation server, and a directory structure of symbolic links.  The commands `rsync -Larzv`, `scp -r` or `cp -Lr` can be used to copy this structure while expanding the links, in order to create a full runtime layout somewhere else, while `du -hL models/portageLive` will tell you the size of the fully expanded runtime layout without actually expanding it.
 
 Note that if you are using rescoring (with `DO_RESCORING=1` in your `Makefile.params`), the rescoring model and its associated files must be manually added to the `models/portageLive` directory structure before you continue.
 
 In `PortageLive/models`, you will find the script `prep-file-layout.sh` which will copy the model files from your trained framework into the appropriate structure under `rpm.build.root`.  When you call
-|   prep-file-layout.sh <path_to_your_trained_framework_directory>
+```bash
+prep-file-layout.sh <path_to_your_trained_framework_directory>
+```
 the models will be copied into `rpm.build.root/opt/Portage/models/context`, since the web service software we provide expects to find them under `/opt/Portage/models/context` on the translation server.
 
 The `prep-file-layout.sh` script uses `scp` to copy files from the framework, so the path can include a host name and/or user name if you trained the system on a different machine from the one where you are assembling the Portage''''Live file layout.  E.g.:
-|   prep-file-layout.sh training_host:/path/to/trained/framework
-|   prep-file-layout.sh training_user@training_host:/path/to/trained/framework
+```bash
+prep-file-layout.sh training_host:/path/to/trained/framework
+prep-file-layout.sh training_user@training_host:/path/to/trained/framework
+```
 or simply, if the files are on the same machine:
-|   prep-file-layout.sh /path/to/trained/framework
+```bash
+prep-file-layout.sh /path/to/trained/framework
+```
 
 
 #### Web service software layout
@@ -139,9 +151,11 @@ The RPM''''s we created previously are installed on the virtual machine as part 
 #### Installing Portage''''Live on a physical machine
 
 If you choose the physical machine option, you can manually copy the runtime file layout using `rsync`, `scp` or similar tools.  `rsync` is probably the easiest option, since it can reproduce the structure in a single command even if it already exists partially on the destination host:
-|   rsync -arzv rpm.build.root/* root@<host>:/
+rsync -arzv rpm.build.root/* root@<host>:/
 or, if the destination machine is the same as the building machine:
-|   rsync -arv rpm.build.root/* /
+```bash
+rsync -arv rpm.build.root/* /
+```
 This command mimics the structure in `rpm.build.root` under `/` (the root directory) on machine <host>, using the root (i.e., administrator) account.
 
 Copy the three `rpm.build.root` structures to their destination on your physical server.  You can copy the PORTAGE shared and web service software once - you can probably even install all the PORTAGE shared software instead of the minimal layout described above, since space will likely be less limited than on virtual machines.  Then for each context you want to make available, copy the model files to an appropriate location, as suggested in the section on multiple contexts above.

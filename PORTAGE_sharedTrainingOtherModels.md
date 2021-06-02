@@ -29,12 +29,14 @@ Training translation models is done in two steps: first train IBM models
 in both directions, then generate phrase tables using the models. Assuming
 the current directory contains a set of files named `file*_fr.al` and
 `file*_en.al` containing [AlignedText#AlignedText](PORTAGE_sharedFileFormats), the following is a basic training process:
-|   train_ibm -v  -s ibm1.fr_given_en.gz ibm2.fr_given_en.gz file* \
-|      >& log.train_ibm.fr_given_en
-|   train_ibm -vr -s ibm1.en_given_fr.gz ibm2.en_given_fr.gz file* \
-|      >& log.train_ibm.en_given_fr
-|   gen_phrase_tables -v -w1 -m8 -1 en -2 fr -multipr both
-|      ibm2.fr_given_en.gz ibm2.en_given_fr.gz file* >& log.gen_phrase_tables
+```bash
+train_ibm -v  -s ibm1.fr_given_en.gz ibm2.fr_given_en.gz file* \
+   >& log.train_ibm.fr_given_en
+train_ibm -vr -s ibm1.en_given_fr.gz ibm2.en_given_fr.gz file* \
+   >& log.train_ibm.en_given_fr
+gen_phrase_tables -v -w1 -m8 -1 en -2 fr -multipr both
+   ibm2.fr_given_en.gz ibm2.en_given_fr.gz file* >& log.gen_phrase_tables
+```
 
 Notes:
 1. This example assumes that `file*` produces a listing in which each English file comes ahead of its French counterpart. When adapting it for other language pairs, you need to substitute the language whose abbreviation comes lexicographically first for English, and the one whose abbrev comes 2nd for French. Caveat trainor!
@@ -56,13 +58,15 @@ Starting with version 1.3, we also support using HMM word alignment models to pr
 The recommended practice is to use phrase tables trained using IBM2 models combined with another set trained using HMM models, and let `cow.sh` (see next section) tune their respective weights.
 
 The following is a basic procedure for training a phrase table using HMM word alignment models:
-|   train_ibm -v  -hmm hmm.fr_given_en.gz file* \
-|      >& log.hmm.fr_given_en
-|   train_ibm -vr -hmm hmm.en_given_fr.gz file* \
-|      >& log.hmm.en_given_fr
-|   gen_phrase_tables -v -w1 -m8 -1 en -2 fr -multipr both
-|      hmm.fr_given_en.gz hmm.en_given_fr.gz file* \
-|      >& log.gen_phrase_tables.hmm
+```bash
+train_ibm -v  -hmm hmm.fr_given_en.gz file* \
+   >& log.hmm.fr_given_en
+train_ibm -vr -hmm hmm.en_given_fr.gz file* \
+   >& log.hmm.en_given_fr
+gen_phrase_tables -v -w1 -m8 -1 en -2 fr -multipr both
+   hmm.fr_given_en.gz hmm.en_given_fr.gz file* \
+   >& log.gen_phrase_tables.hmm
+```
 
 Notes:
 1. HMM word alignment training is much slower than IBM2: HMM training takes cubic time for each training sentence pair, whereas IBM1 and IBM2 take quadratic time.  We therefore recommend the use of `cat.sh`, which parallelizes `train_ibm`, and `gen-jpt-parallel.sh`, which parallelizes `gen_phrase_tables`.
@@ -85,7 +89,9 @@ In our framework, the default is to merge the counts from the HMM and IBM2 CPT''
 
 You can convert your multi-prob phrase tables into the TPPT (Tightly Packed Phrase Table) format using this command:
 
-|   textpt2tppt.sh phrases.fr2en.gz
+```bash
+textpt2tppt.sh phrases.fr2en.gz
+```
 
 This will create directory `phrases.fr2en.tppt` which will contain several files that constitute the TPPT and must be kept together.  The TPPT can be used in canoe using the `[ttable-tppt]` option.  See UsingPhrasetablesInCanoe for details.
 
@@ -96,18 +102,24 @@ Moses style lexicalized distortion models are trained using `dmcount` and `dmest
 The full documentation can be found by invoking each program with `-h`, as usual.
 
 `dmcount` uses the same word alignment models as `gen_phrase_tables` and in fact repeats the same alignment task, so the inputs are similar (and we assume the same file names as above):
-|   dmcount -v -m8 ibm2.en_given_fr ibm2.fr_given_en file* \
-|      | gzip > dmcounts.fr2en.gz 2> log.dmcounts.fr2en.gz
+```bash
+dmcount -v -m8 ibm2.en_given_fr ibm2.fr_given_en file* \
+   | gzip > dmcounts.fr2en.gz 2> log.dmcounts.fr2en.gz
+```
 
 `dmestm` uses these counts to perform MAP-smoothed estimates of the model parameters (the amount of smoothing is controlled by the -w* switches - higher values for these give smoother models).
 
-|   dmestm -v -s -g ldm.fr2en.bkoff dmcounts.fr2en.gz | gzip \
-|      > ldm.fr2en.gz 2> log.ldm.fr2en.gz
+```bash
+dmestm -v -s -g ldm.fr2en.bkoff dmcounts.fr2en.gz | gzip \
+   > ldm.fr2en.gz 2> log.ldm.fr2en.gz
+```
 
 The file `ldm.fr2en.gz` is the trained lexicalized distortion model, which can be used in `canoe` via the `-distortion-model` option.
 
 Your LDM can be converted to the TPLDM format with this command:
-|   textldm2tpldm.sh ldm.fr2en.gz tpldm.fr2en
+```bash
+textldm2tpldm.sh ldm.fr2en.gz tpldm.fr2en
+```
 
 ### Hierarchical Lexicalized Distortion Models
 
@@ -137,12 +149,14 @@ Truecasing is the process of restoring normal letter case conventions to lowerca
 
 Assuming that `corp-tc.en.gz` is a compressed truecased tokenized corpus, we train the map file using `compile_truecase_map`, and we train the LM file by invoking the LM toolkit directly.  In this example, we'll use SRILM, but IRSTLM or any toolkit would do.
 
-| zcat corp-tc.en.gz | lc-utf8.pl | gzip > corp-lc.en.gz
-| compile_truecase_map corp-tc.en.gz corp-lc.en.gz \
-|    | gzip  > corp-tc.en.map.gz
-| ngram-count -interpolate -kndiscount -order 3 \
-|    -text corp-tc.en.gz -lm corp-tc.lm.gz
-| arpalm2binlm corp-tc.lm.gz corp-tc.binlm.gz
+```bash
+zcat corp-tc.en.gz | lc-utf8.pl | gzip > corp-lc.en.gz
+compile_truecase_map corp-tc.en.gz corp-lc.en.gz \
+   | gzip  > corp-tc.en.map.gz
+ngram-count -interpolate -kndiscount -order 3 \
+   -text corp-tc.en.gz -lm corp-tc.lm.gz
+arpalm2binlm corp-tc.lm.gz corp-tc.binlm.gz
+```
 
 The resulting truecasing model is the file pair `corp-tc.en.map.gz/corp-tc.binlm.gz` (fastest) or the file pair `corp-tc.en.map.gz/corp-tc.lm.gz`.
 

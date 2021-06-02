@@ -12,13 +12,17 @@ From this point, we assume you are working from a fresh copy of the code, up-to-
 ### Compiling
 
 To compile the code, go into the `PortageII/src` directory and type:
-|   make -j 5
-|   make -j 5 install
+```bash
+make -j 5
+make -j 5 install
+```
 
 The default location where ''make install'' installs things is `PortageII/bin`.
 
 If you want to override this default, you can specify the `INSTALL_DIR` variable on the ''make'' command line:
-|   make INSTALL_DIR=/path/to/install/dir install
+```bash
+make INSTALL_DIR=/path/to/install/dir install
+```
 
 When you type ''make install'' or the above command line from `PortageII/src`, ''make'' will put everything where it belongs.  Subdirectories `lib` and `bin` will be created in the install directory if they don't already exist.  To use the programs in a custom `INSTALL_DIR`, however, you will have to update your environment variables accordingly.
 

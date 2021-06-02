@@ -9,9 +9,13 @@ Next: [TextProcessing](PORTAGE_sharedTextProcessing)
 Before proceeding with this manual, you should read the `INSTALL` and `README` files at the root of the PORTAGE shared distribution.
 
 Once PORTAGE shared is installed on your system, you should make sure you source the `SETUP.bash` or `SETUP.tcsh` file before you run any software.  You need to do this in every shell you open, so we recommend doing it in your `.bashrc` or `.tcshrc` file:
-|   source /path/to/PortageII/SETUP.bash
+```bash
+source /path/to/PortageII/SETUP.bash
+```
 or, for tcsh users:
-|   source /path/to/PortageII/SETUP.tcsh
+```bash
+source /path/to/PortageII/SETUP.tcsh
+```
 
 These files set up the `PATH`, `PERL5LIB`, `LD_LIBRARY_PATH` and `PORTAGE` variables as required to run PORTAGE shared software.
 

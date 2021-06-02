@@ -83,14 +83,16 @@ Every program should produce a useful help message when invoked with `-h`.  This
 * The next paragraph is a description of the program, indented with two spaces.
 * Then a section labelled `Options:` lists each option, also indented two spaces, with its argument (if any) immediately after in all-caps, and then a description of what the option does.
 * Example:
-|program [options] ARG1 ARG2 [OPTIONAL_ARG3]
-|
-|  Description of what program does.
-|
-|Options:
-|  -opt1 A1   use A1 to do x
-|  -opt2      do blah
-|  -opt3 XYZ  do something with XYZ
+```bash
+program [options] ARG1 ARG2 [OPTIONAL_ARG3]
+
+  Description of what program does.
+
+Options:
+  -opt1 A1   use A1 to do x
+  -opt2      do blah
+  -opt3 XYZ  do something with XYZ
+```
 
 
 ******

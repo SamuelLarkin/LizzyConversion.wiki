@@ -47,7 +47,9 @@ To save space, just like with PORTAGE shared programs, simply add the `.gz` exte
 If your licencing requirements don't allow you to use SRILM, you can train your language models with MITLM instead, and get comparable machine translation results at the end.
 
 This command builds a 4-grams LM using MITLM:
-| estimate-ngram -order 4 -smoothing ModKN -text corpus.en -write-lm lm.en
+```bash
+estimate-ngram -order 4 -smoothing ModKN -text corpus.en -write-lm lm.en
+```
 
 Please refer to the MITLM manual for more details.
 
@@ -56,10 +58,12 @@ Please refer to the MITLM manual for more details.
 Since PORTAGE shared only reads the ARPA LM text format, and not IRSTLM's quantized LM format, we can't take advantage of all the benefits of the work put into IRSTLM. But this toolkit can also generate a standard ARPA LM file, which can be used in PORTAGE shared.
 
 This procedure builds a 4-grams LM using IRSTLM:
-| add-start-end.sh < corpus.en > corpus.en.marked
-| build-lm.sh -p -n 4 -s kneser-ney -i corpus.en.marked -o corpus.en.ilm.gz
-| compile-lm --text yes corpus.en.ilm.gz lm.en
-| gzip lm.en
+```bash
+add-start-end.sh < corpus.en > corpus.en.marked
+build-lm.sh -p -n 4 -s kneser-ney -i corpus.en.marked -o corpus.en.ilm.gz
+compile-lm --text yes corpus.en.ilm.gz lm.en
+gzip lm.en
+```
 
 Please refer to the IRSTLM manual for more details.
 
@@ -68,9 +72,13 @@ Please refer to the IRSTLM manual for more details.
 PORTAGE shared supports a binary format for language models.  Models converted to this format can load almost an order of magnitude faster than standard ARPA LM files, so this is a good way to significantly speed up the loading of decoder models.  Note that although our Bin LM format might be similar in philosophy to SRILM's, IRSTLM's and Moses's binary LM file formats, it is based directly on our own in-memory structures, and is therefore incompatible with those formats.
 
 To create a Bin LM file from a standard ARPA LM file:
-|   arpalm2binlm lm.en lm.en.binlm.gz
+```bash
+arpalm2binlm lm.en lm.en.binlm.gz
+```
 or
-|   arpalm2binlm lm.en.gz lm.en.binlm.gz
+```bash
+arpalm2binlm lm.en.gz lm.en.binlm.gz
+```
 
 All programs in PORTAGE shared which use LM files support this format.  They are recognized as such automatically, regardless of file name or extension.  And they are written to and read from disk in such a way that you can keep them compressed, as are almost all files in [PORTAGE_shared.](PortageMachineTranslation)
 
@@ -79,7 +87,9 @@ All programs in PORTAGE shared which use LM files support this format.  They are
 PORTAGE shared also supports the Tightly Packed Language Model (TPLM) format everywhere an LM file is accepted.
 
 To convert an LM in ARPA format to the TPLM format:
-|   arpalm2tplm.sh lm.gz lm.tplm
+```bash
+arpalm2tplm.sh lm.gz lm.tplm
+```
 
 This creates the folder `lm.tplm` containing several files that must be kept together.  The TPLM should be referred to by the name of this folder in your `canoe.ini` or anywhere else you want to use it.
 
@@ -93,22 +103,30 @@ To train a dynamic mapping model, you first apply the mapping to your language m
       -lm lm.en.mapped
 
 The simple number mapping model will replace all numbers (anything containing solely digits and punctuation) with tags in which each digit is replaced by a '@', e.g., `123.45` -> `@@@.@@`.  `map_number` performs this mapping for training:
-|   map_number -input corpus.en -map simpleNumber > corpus.mapped
+```bash
+map_number -input corpus.en -map simpleNumber > corpus.mapped
+```
 
 The prefix number mapping model will replace digits which are prefixes of a word by '@'.  `map_number` can also perform this mapping for training:
-|   map_number -input corpus.en -map prefixNumber > corpus.mapped
+```bash
+map_number -input corpus.en -map prefixNumber > corpus.mapped
+```
 
 The lowercasing model will replace all upper case letters by their lower case equivalent.  It can work with various locales and encodings in order to apply the casemapping correctly.
 Any software that performs lowercasing appropriately can perform this mapping for training; PORTAGE shared includes several options: `lc-latin1.pl` and `lc-utf8.pl` perform lowercasing on iso-8859-1 or utf-8 text, respectively, and `utf8_casemap` can perform various casemapping operations on utf8 data, including lowercasing:
-|   lc-latin1.pl < corpus.en.latin1 > corpus.en.latin1.lc
-|   lc-utf8.pl < corpus.en.utf8 > corpus.en.utf8.lc
-|   utf8_casemap -c l < corpus.en.utf8 > corpus.en.utf8.lc
+```bash
+lc-latin1.pl < corpus.en.latin1 > corpus.en.latin1.lc
+lc-utf8.pl < corpus.en.utf8 > corpus.en.utf8.lc
+utf8_casemap -c l < corpus.en.utf8 > corpus.en.utf8.lc
+```
 
 You can use a dynamic mapping LM in any PORTAGE shared program that expects a language model, for example in the `[lmodel-file]` section of a `canoe.ini`, as the `lmfile` argument to the `lm_eval` program, etc.  Instead of the LM's actual filename, you provide a string that describes the mapping with this syntax: `DynMap;<MAP>;<LMFilename>`.  For example:
-|   DynMap;simpleNumber;lm.en.mapped
-|   DynMap;prefixNumber;lm.en.mapped
-|   DynMap;lower;lm.en.utf8.lc
-|   DynMap;lower-fr_CA.iso88591;lm.en.latin1.lc
+```bash
+DynMap;simpleNumber;lm.en.mapped
+DynMap;prefixNumber;lm.en.mapped
+DynMap;lower;lm.en.utf8.lc
+DynMap;lower-fr_CA.iso88591;lm.en.latin1.lc
+```
 
 The "lower" mapping assumes utf-8 encoding by default, but the last example above shows how to specify the latin-1 encoding instead, which will work correctly on cp-1252 data as well.
 
@@ -117,7 +135,9 @@ The utf-8 case mapping is done via the ICU library, so that functionality will n
 The `utf8_casemap` program also requires ICU, but the `lc-utf8.pl` script does not, so you can still lowercase utf-8 data without ICU.
 
 Dynamic mapping models can be tested by calculating their perplexity using the `lm_eval` program, e.g.:
-|   lm_eval -q 'DynMap;simpleNumber;lm.en.mapped' test.en
+```bash
+lm_eval -q 'DynMap;simpleNumber;lm.en.mapped' test.en
+```
 
 Note that there is nothing special about the LM file created and used here.  It is the `DynMap;` prefix that triggers the dynamic mapping,
 and it is up to the user to ensure that this prefix is appropriate
@@ -135,22 +155,32 @@ A dynamic mixture LM is a linear word-level mixture of regular ngram LM's adapte
 1. Split the parallel training corpus into "components", each corresponding to a source/target file pair. 
 1. Train source and target ngram language models for each component, using the standard procedure described above. The models may be in either ARPA format or PORTAGE shared binary format.
 1. Use the program `mx-calc-distances.sh` to generate component distances for a given source text from source-side language models. For example:
-|   mx-calc-distances.sh -v -d cmpts.src/ -e .lm.gz em components \
-|      srcfile > distances
+```bash
+ mx-calc-distances.sh -v -d cmpts.src/ -e .lm.gz em components \
+    srcfile > distances
+```
 where the `cmpts.src` directory contains source-side component LM's, eg `cmpt1.lm.gz`, `cmpt2.lm.gz`, `cmpt3.lm.gz`; `components` is a file that lists the components one per line, eg:
-|     cmpt1
-|     cmpt2
-|     cmpt3
+```bash
+   cmpt1
+   cmpt2
+   cmpt3
+```
 `srcfile` is the current source file, and `distances` will contain a distance for each component, one per line.
 1. Convert distances into weights by normalizing, eg:
-|     mx-dist2weights -v normalize distances > weights
+```bash
+mx-dist2weights -v normalize distances > weights
+```
 1. Finally, create the mixture LM by associating each target-side component LM with the corresponding weight:
-|     mx-mix-models.sh -d cmpts.tgt/ -e .binlm.gz mixlm weights \
-|        components srcfile > srcfile.mixlm
+```bash
+mx-mix-models.sh -d cmpts.tgt/ -e .binlm.gz mixlm weights \
+   components srcfile > srcfile.mixlm
+```
 where `cmpts.tgt` is a directory containing target-side LM's, and the final mixture model `srcfile.mixlm` is just a text file associating each of these LM's with a weight, eg:
-|   cmpts.tgt/cmpt1.binlm.gz 0.2
-|   cmpts.tgt/cmpt2.binlm.gz 0.5
-|   cmpts.tgt/cmpt3.binlm.gz 0.3
+```bash
+cmpts.tgt/cmpt1.binlm.gz 0.2
+cmpts.tgt/cmpt2.binlm.gz 0.5
+cmpts.tgt/cmpt3.binlm.gz 0.3
+```
 
 The mixture model's name should contain `srcfile` to distinguish it from models adapted to other source texts. It must have the extension `.mixlm` in order to be recognized as a mixture model by the decoder. If it does, it can be used as-is for decoding, provided the paths `cmpts.tgt/cmpt*.binlm.gz` are accessible from the location in which the decoder is run. The `framelab` experimental framework contains scripts for training mixlm's that ensure such access and that work with multiple source files.
 

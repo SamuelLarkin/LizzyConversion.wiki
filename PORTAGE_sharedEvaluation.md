@@ -9,7 +9,9 @@ Next: ConfidenceEstimation
 '''Evalation should be done on a corpus distinct from the one used for training and rescoring'''. The standard metric is
 BLEU (WER and PER are also supported), which compares MT output to one or more ''reference'' translations produced by humans. Assuming that `test_en.out` contains raw canoe output and `test_en.ref1`, `test_en.ref2`, and `test_en.ref3` contain
 lowercase tokenized reference translations, BLEU score can be computed using the `bleumain` program:
-|   bleumain test_en.out test_en.ref1 test_en.ref1 test_en.ref3
+```bash
+bleumain test_en.out test_en.ref1 test_en.ref1 test_en.ref3
+```
 
 BLEU score can also be calculated by the "official" NIST script
 (`mteval-v11b.pl`, available at http://www.nist.gov/speech/tools/), which differs from `bleumain` in that it expects detokenized, SGML-encoded text as input. (It is also much slower!)
@@ -20,9 +22,11 @@ BLEU score can also be calculated by the "official" NIST script
 //case and tokenization conventions. Note that `run-bleu` just //reformats its arguments and passes them to the NIST-supplied script //`mteval-v11a.pl`. This script will also work with tokenized text, //but `bleumain` is faster and doesn't try to "retokenize" its input.
 
 Evaluation can also be performed on nbest lists, to approximate the best possible BLEU score obtainable via a rescoring operation. Given a tokenized nbest list file `text_en.nbest`, and a set of one or more tokenized reference files as above, this can be calculated using the `bestbleu` program:
-|   bestbleu -n 100 -K 100 -num-sents 30 \
-|      -best-trans-file-cat test_en.nbest \
-|      -ref-files test_en.ref1 test_en.ref2 test_en.ref3
+```bash
+bestbleu -n 100 -K 100 -num-sents 30 \
+   -best-trans-file-cat test_en.nbest \
+   -ref-files test_en.ref1 test_en.ref2 test_en.ref3
+```
 The `-n` argument(s) specifies the size of the nbest list(s) that `bestbleu` uses to calculate results; it must be at most the size of the actual nbest lists (given by the `-K` arg).
 
 Another useful tool is `bleucompare`, which uses bootstrap resampling to determine whether the differences in BLEU scores among two or more translations (of the same source file) are significant.
