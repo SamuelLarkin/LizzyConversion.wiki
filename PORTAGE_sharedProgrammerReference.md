@@ -1,17 +1,17 @@
-Up: PortageMachineTranslation!_PortageII
+Up: [PortageII](PortageMachineTranslation)
 Previous: PortageLiveCustomizationPlugins
-Down: PORTAGE_sharedWritingCode!_WritingCode
+Down: [WritingCode](PORTAGE_sharedWritingCode)
 
 -------------------------
 
 
-* PORTAGE_sharedWritingCode!_WritingCode
-* PORTAGE_sharedMakeNotes!_UsingMake (detailed notes)
-* PORTAGE_sharedProgrammingGuidelines!_ProgrammingGuidelines
+* [WritingCode](PORTAGE_sharedWritingCode)
+* [UsingMake](PORTAGE_sharedMakeNotes) (detailed notes)
+* [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
 
 
 -------------------------
 
-Up: PortageMachineTranslation!_PortageII
+Up: [PortageII](PortageMachineTranslation)
 Previous: PortageLiveCustomizationPlugins
-Down: PORTAGE_sharedWritingCode!_WritingCode
+Down: [WritingCode](PORTAGE_sharedWritingCode)

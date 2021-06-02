@@ -1,6 +1,6 @@
-Up PortageMachineTranslation!_PortageII
-Previous: PORTAGE_sharedTrainingOptimizingWeights!_OptimizingWeights
-Down: PORTAGE_sharedTranslatingDecoding!_Decoding
+Up [PortageII](PortageMachineTranslation)
+Previous: [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights)
+Down: [Decoding](PORTAGE_sharedTranslatingDecoding)
 
 -------------------------
 
@@ -9,19 +9,19 @@ Down: PORTAGE_sharedTranslatingDecoding!_Decoding
 ## Translating
 
 Source texts to be translated by PORTAGE shared must be in
-PORTAGE_sharedFileFormats!_TokenizedText#TokenizedText or
-PORTAGE_sharedFileFormats!_MarkedUpText#MarkedUpText formats; the
-PORTAGE_sharedTextProcessing!_TextProcessing#TextProcessing section describes the required processing steps. Translation itself consists of three main steps, of which the last two are optional: decoding, rescoring, and postprocessing.
+[TokenizedText#TokenizedText](PORTAGE_sharedFileFormats) or
+[MarkedUpText#MarkedUpText](PORTAGE_sharedFileFormats) formats; the
+[TextProcessing#TextProcessing](PORTAGE_sharedTextProcessing) section describes the required processing steps. Translation itself consists of three main steps, of which the last two are optional: decoding, rescoring, and postprocessing.
 
-* PORTAGE_sharedTranslatingDecoding!_Decoding
-* PORTAGE_sharedTranslatingRescoringNbestLists!_RescoringNbestLists
-* PORTAGE_sharedTranslatingPostprocessing!_Postprocessing
+* [Decoding](PORTAGE_sharedTranslatingDecoding)
+* [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
+* [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
 
-* Detailed notes on PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures!_TheDecoderSearchAlgorithmsAndDataStructures
+* Detailed notes on [TheDecoderSearchAlgorithmsAndDataStructures](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
 * Notes about UsingPhrasetablesInCanoe
 
 -------------------------
 
-Up PortageMachineTranslation!_PortageII
-Previous: PORTAGE_sharedTrainingOptimizingWeights!_OptimizingWeights
-Down: PORTAGE_sharedTranslatingDecoding!_Decoding
+Up [PortageII](PortageMachineTranslation)
+Previous: [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights)
+Down: [Decoding](PORTAGE_sharedTranslatingDecoding)

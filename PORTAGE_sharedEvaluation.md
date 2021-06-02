@@ -1,5 +1,5 @@
-Up: PortageMachineTranslation!_PortageII
-Previous: UsingPhrasetablesInCanoe!_UsingPhrasetables
+Up: [PortageII](PortageMachineTranslation)
+Previous: [UsingPhrasetables](UsingPhrasetablesInCanoe)
 Next: ConfidenceEstimation
 
 -------------------------
@@ -40,6 +40,6 @@ Finally, most tools will tokenize your inputs (translation and references) or ap
 
 -------------------------
 
-Up: PortageMachineTranslation!_PortageII
-Previous: UsingPhrasetablesInCanoe!_UsingPhrasetables
+Up: [PortageII](PortageMachineTranslation)
+Previous: [UsingPhrasetables](UsingPhrasetablesInCanoe)
 Next: ConfidenceEstimation

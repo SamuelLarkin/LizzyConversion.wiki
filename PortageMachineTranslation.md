@@ -14,36 +14,36 @@ See file RELEASES for full details. See also `doc/PortageAPIComparison.pdf` for 
 
 ## User Manual
 
-* PORTAGE_sharedOverview!_Background
-* PORTAGE_sharedKnowledgePrerequisites!_RequiredPriorKnowledge
-* PORTAGE_sharedWhereToFindThings!_WhereToFindThings
-* PORTAGE_sharedTextProcessing!_TextProcessing
-** TMXProcessing!_Extracting_corpora_from_a_TMX
+* [Background](PORTAGE_sharedOverview)
+* [RequiredPriorKnowledge](PORTAGE_sharedKnowledgePrerequisites)
+* [WhereToFindThings](PORTAGE_sharedWhereToFindThings)
+* [TextProcessing](PORTAGE_sharedTextProcessing)
+** [Extracting_corpora_from_a_TMX](TMXProcessing)
 * File Formats
-** PORTAGE_sharedFileFormats!_TextFileFormats
-** PORTAGE_sharedWordAlignmentFormats!_WordAlignmentFormats
+** [TextFileFormats](PORTAGE_sharedFileFormats)
+** [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)
 * Training
-** PORTAGE_sharedTrainingModels!_ConstructingModels
-*** PORTAGE_sharedTrainingLanguageModels!_LanguageModels
-*** PORTAGE_sharedTrainingOtherModels!_OtherModels
+** [ConstructingModels](PORTAGE_sharedTrainingModels)
+*** [LanguageModels](PORTAGE_sharedTrainingLanguageModels)
+*** [OtherModels](PORTAGE_sharedTrainingOtherModels)
 *** TightlyPackedTries
-** PORTAGE_sharedTrainingOptimizingWeights!_OptimizingWeights 
-* PORTAGE_sharedTranslating!_Translating
-** PORTAGE_sharedTranslatingDecoding!_Decoding
-** PORTAGE_sharedTranslatingRescoringNbestLists!_RescoringNbestLists
-** PORTAGE_sharedTranslatingPostprocessing!_Postprocessing
-** Detailed notes on PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures!_TheDecoderSearchAlgorithmsAndDataStructures
+** [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights) 
+* [Translating](PORTAGE_sharedTranslating)
+** [Decoding](PORTAGE_sharedTranslatingDecoding)
+** [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
+** [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
+** Detailed notes on [TheDecoderSearchAlgorithmsAndDataStructures](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
 ** Notes about UsingPhrasetablesInCanoe
-* PORTAGE_sharedEvaluation!_Evaluation
+* [Evaluation](PORTAGE_sharedEvaluation)
 * ConfidenceEstimation
-* PORTAGE_sharedPerformanceConsiderations!_PerformanceConsiderations
-* PORTAGE_sharedMagicStreams!_MagicStreams
+* [PerformanceConsiderations](PORTAGE_sharedPerformanceConsiderations)
+* [MagicStreams](PORTAGE_sharedMagicStreams)
 * PortageLiveManual
 * PortageLiveCustomizationPlugins
-* PORTAGE_sharedProgrammerReference!_ProgrammerReference
-** PORTAGE_sharedWritingCode!_WritingCode
-** PORTAGE_sharedMakeNotes!_UsingMake (detailed notes)
-** PORTAGE_sharedProgrammingGuidelines!_ProgrammingGuidelines
-* PORTAGE_sharedAnnotatedBibliography!_AnnotatedBibliography
-* TrainingEuroparl!RequirementsForTrainingAMidSizeSystem
-* PORTAGE_sharedFAQ!FrequentlyAskedQuestions
+* [ProgrammerReference](PORTAGE_sharedProgrammerReference)
+** [WritingCode](PORTAGE_sharedWritingCode)
+** [UsingMake](PORTAGE_sharedMakeNotes) (detailed notes)
+** [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
+* [AnnotatedBibliography](PORTAGE_sharedAnnotatedBibliography)
+* [RequirementsForTrainingAMidSizeSystem](TrainingEuroparl)
+* [FrequentlyAskedQuestions](PORTAGE_sharedFAQ)
