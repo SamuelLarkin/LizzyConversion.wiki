@@ -13,24 +13,24 @@ The default plugins have changed significantly in versions 2.2 and 3.0 of PORTAG
 ### Installing custom plugins
 
 The default version of these plugins already does some processing. If you want to turn on or off a particular aspect, you need to 
-# make a copy of the plugin into the trained system's `plugins` directory: `framework/plugins/` during training, `/opt/PortageII/models/`''context''`/plugins/` in a deployed system. The default plugins are found in PORTAGE shared's bin/ directory.
-# edit the copy to change what processing it actually performs.
+1. make a copy of the plugin into the trained system's `plugins` directory: `framework/plugins/` during training, `/opt/PortageII/models/`''context''`/plugins/` in a deployed system. The default plugins are found in PORTAGE shared's bin/ directory.
+1. edit the copy to change what processing it actually performs.
 
 ### The main plugins
 
 Here are the four main plugins, in the order Portage''''Live calls them:
 
-# `preprocess_plugin` does some automated data cleanup and normalization. By default, it also splits slash-separated words, such as "before/after". To turn off '''slash separation''', edit the plugin and comment out the line that reads "`FIX_SLASHES=1`".
-# `predecode_plugin` is used to insert rule-based translation instructions, e.g., for translating numbers and applying fixed-term lists. For English-French and French-English system, '''rule-based translation of numbers''' is done by default. To turn that behaviour off, comment out the line that read "`MARK_NUMBERS_ENFR=1`". See [FixedTerms#FixedTerms](PortageLiveCustomizationPlugins) below for instructions on turning on '''fixed-term rules'''.
-# `postdecode_plugin` is a place-holder for future use; don't use it.
-# `postprocess_plugin` is used to make changes to the final output, just before returning it to the user. By default, it inserts '''non-breaking spaces''' where appropriate in French output (disable this feature by commenting out "`ADD_FR_NBSP=1`"). It can optionally fix the '''formatting of numbers in French''', as an alternative to the rule-based option mentioned above: uncomment the line "`fix-en-fr-numbers.pl |`" to enable this. It can also insert '''non-breaking hyphens''' in selected patterns, such as in short hyphenated codes: this is more complicated because it depends on how your application represents these, but the default plugin includes commented-out sample code for several options we're aware of.
+1. `preprocess_plugin` does some automated data cleanup and normalization. By default, it also splits slash-separated words, such as "before/after". To turn off '''slash separation''', edit the plugin and comment out the line that reads "`FIX_SLASHES=1`".
+1. `predecode_plugin` is used to insert rule-based translation instructions, e.g., for translating numbers and applying fixed-term lists. For English-French and French-English system, '''rule-based translation of numbers''' is done by default. To turn that behaviour off, comment out the line that read "`MARK_NUMBERS_ENFR=1`". See [FixedTerms#FixedTerms](PortageLiveCustomizationPlugins) below for instructions on turning on '''fixed-term rules'''.
+1. `postdecode_plugin` is a place-holder for future use; don't use it.
+1. `postprocess_plugin` is used to make changes to the final output, just before returning it to the user. By default, it inserts '''non-breaking spaces''' where appropriate in French output (disable this feature by commenting out "`ADD_FR_NBSP=1`"). It can optionally fix the '''formatting of numbers in French''', as an alternative to the rule-based option mentioned above: uncomment the line "`fix-en-fr-numbers.pl |`" to enable this. It can also insert '''non-breaking hyphens''' in selected patterns, such as in short hyphenated codes: this is more complicated because it depends on how your application represents these, but the default plugin includes commented-out sample code for several options we're aware of.
 
 ### Tokenization plugins
 
 The PORTAGE shared tokenizer and detokenizer supports French, English, Spanish, and Danish. For other languages, three additional plugins required:
-# `sentsplit_plugin` is used to perform sentence splitting on a source-language paragraph. It supports Arabic and Chinese by default.
-# `tokenize_plugin` is used to perform tokenization of source language text. It works on Chinese out of the box. It supports Arabic with some additional installation work; ask us if you need this.
-# `detokenize_plugin` is used to perform detokenization of target language output.
+1. `sentsplit_plugin` is used to perform sentence splitting on a source-language paragraph. It supports Arabic and Chinese by default.
+1. `tokenize_plugin` is used to perform tokenization of source language text. It works on Chinese out of the box. It supports Arabic with some additional installation work; ask us if you need this.
+1. `detokenize_plugin` is used to perform detokenization of target language output.
 
 ### Fixed Terms
 

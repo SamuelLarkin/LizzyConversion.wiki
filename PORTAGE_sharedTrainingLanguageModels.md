@@ -132,9 +132,9 @@ There are also "full" open-vocabulary LM's, which provide not only a unigram pro
 ### Mixture Model LM
 
 A dynamic mixture LM is a linear word-level mixture of regular ngram LM's adapted for translating a specific source text. The training procedure is as follows:
-# Split the parallel training corpus into "components", each corresponding to a source/target file pair. 
-# Train source and target ngram language models for each component, using the standard procedure described above. The models may be in either ARPA format or PORTAGE shared binary format.
-# Use the program `mx-calc-distances.sh` to generate component distances for a given source text from source-side language models. For example:
+1. Split the parallel training corpus into "components", each corresponding to a source/target file pair. 
+1. Train source and target ngram language models for each component, using the standard procedure described above. The models may be in either ARPA format or PORTAGE shared binary format.
+1. Use the program `mx-calc-distances.sh` to generate component distances for a given source text from source-side language models. For example:
 |   mx-calc-distances.sh -v -d cmpts.src/ -e .lm.gz em components \
 |      srcfile > distances
 where the `cmpts.src` directory contains source-side component LM's, eg `cmpt1.lm.gz`, `cmpt2.lm.gz`, `cmpt3.lm.gz`; `components` is a file that lists the components one per line, eg:
@@ -142,9 +142,9 @@ where the `cmpts.src` directory contains source-side component LM's, eg `cmpt1.l
 |     cmpt2
 |     cmpt3
 `srcfile` is the current source file, and `distances` will contain a distance for each component, one per line.
-# Convert distances into weights by normalizing, eg:
+1. Convert distances into weights by normalizing, eg:
 |     mx-dist2weights -v normalize distances > weights
-# Finally, create the mixture LM by associating each target-side component LM with the corresponding weight:
+1. Finally, create the mixture LM by associating each target-side component LM with the corresponding weight:
 |     mx-mix-models.sh -d cmpts.tgt/ -e .binlm.gz mixlm weights \
 |        components srcfile > srcfile.mixlm
 where `cmpts.tgt` is a directory containing target-side LM's, and the final mixture model `srcfile.mixlm` is just a text file associating each of these LM's with a weight, eg:

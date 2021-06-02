@@ -86,8 +86,8 @@ The three file layouts described above should be packaged as RPM''''s `PortageLi
 
 We use VM''''Ware Studio to build an RPM from each of the three `rpm.build.root` directories created earlier.
 Assuming you have VM''''Ware Studio installed, and `mkpkg` is in your path, you can go into each of `PortageLive/bin`, `PortageLive/models` and `PortageLive/www`, and do the following:
-# Edit `control.spec` and adjust the descriptions and other fields if necessary.  You should pay special attention to `models/control.spec` and describe what models you have trained and are installing, replacing `context` in the Name by a label representing the actual context you are packaging.
-# Run `../scripts/make-rpm.sh`.  This script increments the Release number, creates the RPM file, and gives it an appropriate name.
+1. Edit `control.spec` and adjust the descriptions and other fields if necessary.  You should pay special attention to `models/control.spec` and describe what models you have trained and are installing, replacing `context` in the Name by a label representing the actual context you are packaging.
+1. Run `../scripts/make-rpm.sh`.  This script increments the Release number, creates the RPM file, and gives it an appropriate name.
 
 Having followed these instructions in the three directories, you will have the three RPM''''s
 necessary to build your Portage''''Live Virtual Appliance.
@@ -119,14 +119,14 @@ The machine, physical or virtual, should be a server running Linux, with apache,
 To help you chose between virtual or physical machines, here are some advantages of each option:
 
 Virtual machines:
-# you can deploy Portage Live on your existing infrastructure, even your desktop machines, regardless of the OS your are running on them;
-# you can tap in to your virtualization infrastructure, if you already have one; 
-# you can tap in to cloud computing, deploying Portage Live on 3rd party clouds; 
-# virtualization makes it possible to adjust assigned resources as the load fluctuates.
+1. you can deploy Portage Live on your existing infrastructure, even your desktop machines, regardless of the OS your are running on them;
+1. you can tap in to your virtualization infrastructure, if you already have one; 
+1. you can tap in to cloud computing, deploying Portage Live on 3rd party clouds; 
+1. virtualization makes it possible to adjust assigned resources as the load fluctuates.
 
 Physical machines:
-# if you use a multi-core machine as your translation server, you can maximize the benefits of using shared memory between instances of the decoder, and you can pool resources together for different translation contexts;
-# you don't need VM''''Ware
+1. if you use a multi-core machine as your translation server, you can maximize the benefits of using shared memory between instances of the decoder, and you can pool resources together for different translation contexts;
+1. you don't need VM''''Ware
 or RPM''''s.
 
 #### Building the Virtual Appliance

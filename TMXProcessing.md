@@ -30,9 +30,9 @@ To extract your corpus (in UTF-8 encoding) from your TMX, say `TransMem.tmx`, wh
 
 | tmx2lfl.pl -verbose -output=output_prefix -txt=.txt TransMem.tmx
 where:
-# -output is your output file prefix;
-# -txt, if specified, triggers outputting a text-only parallel corpus;
-# `TransMem.tmx` is your TMX file or files.
+1. -output is your output file prefix;
+1. -txt, if specified, triggers outputting a text-only parallel corpus;
+1. `TransMem.tmx` is your TMX file or files.
 
 If you used the "-txt" option as shown above, you will get these five files as your output:
 | output_prefix.EN-US
@@ -64,11 +64,11 @@ Performing the extraction is the same as previously but you will need to specify
 
 | tmx2lfl.pl -verbose -output=output_prefix -txt=.txt -src=EN-US -tgt=FR-CA TransMem.tmx
 where:
-# -output is your output file prefix;
-# -src specifies your source language identifier;
-# -tgt specifies your target language identifier;
-# -txt, if specified, triggers outputting a text-only parallel corpus;
-# `TransMem.tmx` is your TMX file or files.
+1. -output is your output file prefix;
+1. -src specifies your source language identifier;
+1. -tgt specifies your target language identifier;
+1. -txt, if specified, triggers outputting a text-only parallel corpus;
+1. `TransMem.tmx` is your TMX file or files.
 
 The output is as described above.
 
