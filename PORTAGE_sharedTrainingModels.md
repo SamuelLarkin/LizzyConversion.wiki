@@ -19,8 +19,8 @@ Here are the models you need to build to run PORTAGE shared:
     * [DynamicMappingLM#DynamicMappingLM](PORTAGE_sharedTrainingLanguageModels)
     * [OpenVocabularyLM#OpenVocabularyLM](PORTAGE_sharedTrainingLanguageModels)
     * [MixtureModelLM#MixtureModelLM](PORTAGE_sharedTrainingLanguageModels)
-    * [''']('''New) [CoarseLM#CoarseLM](PORTAGE_sharedTrainingLanguageModels)
-    * [''']('''New) [CoarseBiLM#CoarseBiLM](PORTAGE_sharedTrainingLanguageModels)
+    * **New!** [CoarseLM#CoarseLM](PORTAGE_sharedTrainingLanguageModels)
+    * **New!** [CoarseBiLM#CoarseBiLM](PORTAGE_sharedTrainingLanguageModels)
 
 * [TranslationModels](PORTAGE_sharedTrainingOtherModels)
     * [Phrase_tables_based_on_IBM2_word_alignment_models#PhrasetablesbasedonIBM2wordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
@@ -30,8 +30,8 @@ Here are the models you need to build to run PORTAGE shared:
     * [TheTPPT_format#TheTPPTformat](PORTAGE_sharedTrainingOtherModels)
 * [LexicalizedDistortionModels#LexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
 * [HierarchicalLexicalizedDistortionModels#HierarchicalLexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
-* [''']('''New) [SparseModels#SparseModels](PORTAGE_sharedTrainingOtherModels)
-* [''']('''New) [NeuralNetworkJointModels#NeuralNetworkJointModels](PORTAGE_sharedTrainingOtherModels)
+* **New!** [SparseModels#SparseModels](PORTAGE_sharedTrainingOtherModels)
+* **New!** [NeuralNetworkJointModels#NeuralNetworkJointModels](PORTAGE_sharedTrainingOtherModels)
 * [TruecasingModels#TruecasingModels](PORTAGE_sharedTrainingOtherModels)
 * [Adding_a_lexicon_to_a_System#AddingALexiconToASystem](PORTAGE_sharedTrainingOtherModels)
 

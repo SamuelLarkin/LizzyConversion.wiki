@@ -15,8 +15,8 @@ Next: [OtherModels](PORTAGE_sharedTrainingOtherModels)
 * [DynamicMappingLM#DynamicMappingLM](PORTAGE_sharedTrainingLanguageModels)
 * [OpenVocabularyLM#OpenVocabularyLM](PORTAGE_sharedTrainingLanguageModels)
 * [MixtureModelLM#MixtureModelLM](PORTAGE_sharedTrainingLanguageModels)
-* [''']('''New) [CoarseLM#CoarseLM](PORTAGE_sharedTrainingLanguageModels)
-* [''']('''New) [CoarseBiLM#CoarseBiLM](PORTAGE_sharedTrainingLanguageModels)
+* **New!** [CoarseLM#CoarseLM](PORTAGE_sharedTrainingLanguageModels)
+* **New!** [CoarseBiLM#CoarseBiLM](PORTAGE_sharedTrainingLanguageModels)
 
 Language models can be trained using any language modeling toolkit that generates Doug Paul's ARPA LM file format.  If your licensing requirements permit it, we recommend SRILM, since that's the toolkit that works best for us.  If you can't use SRILM, MITLM works very well too.  IRSTLM also works reasonably well, but has yielded lower BLEU scores in our experiments.  We provide instructions for these three toolkits below, and more complete examples in the experimental framework in `framework`.  Follow the instructions of your own toolkit if you use a different one.
 

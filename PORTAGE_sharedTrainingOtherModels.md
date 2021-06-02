@@ -16,8 +16,8 @@ Next: TightlyPackedTries
     * [TheTPPT_format#TheTPPTformat](PORTAGE_sharedTrainingOtherModels)
 * [LexicalizedDistortionModels#LexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
 * [HierarchicalLexicalizedDistortionModels#HierarchicalLexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
-* [''']('''New) [SparseModels#SparseModels](PORTAGE_sharedTrainingOtherModels)
-* [''']('''New) [NeuralNetworkJointModels#NeuralNetworkJointModels](PORTAGE_sharedTrainingOtherModels)
+* **New!** [SparseModels#SparseModels](PORTAGE_sharedTrainingOtherModels)
+* **New!** [NeuralNetworkJointModels#NeuralNetworkJointModels](PORTAGE_sharedTrainingOtherModels)
 * [TruecasingModels#TruecasingModels](PORTAGE_sharedTrainingOtherModels)
 * [Adding_a_lexicon_to_a_System#AddingALexiconToASystem](PORTAGE_sharedTrainingOtherModels)
 
