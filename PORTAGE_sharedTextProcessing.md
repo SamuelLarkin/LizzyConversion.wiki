@@ -11,7 +11,7 @@ Down: TMXProcessing
 Text processing is necessary in order to turn raw source and target text into a format suitable for model training, and also to prepare new source text for translation. Here are the steps:
 
 * [Preprocessing#Preprocessing](PORTAGE_sharedTextProcessing) raw corpora
-** Alternative: [Extracting_text_from_a_TMX](TMXProcessing)
+    * Alternative: [Extracting_text_from_a_TMX](TMXProcessing)
 * [Tokenizing#Tokenizing](PORTAGE_sharedTextProcessing) plain text
 * [Aligning#Aligning](PORTAGE_sharedTextProcessing) tokenized text
 * [Lowercasing#Lowercasing](PORTAGE_sharedTextProcessing) tokenized text

@@ -51,11 +51,11 @@ Programs and scripts should NOT hardcode `/path/to/PortageII`. The best strategy
 
 ### Formatting conventions
 * Avoid tab characters in your files, since they don't always display consistently.  If you must use them, set your tab width to 8 in your editor.
-** Vi tip:  put "set expandtab tabstop=8" in your .vimrc file.
-** Emacs tip:  put "(setq-default indent-tabs-mode nil)" and "(setq tab-width 8)" in your .emacs file.
+    * Vi tip:  put "set expandtab tabstop=8" in your .vimrc file.
+    * Emacs tip:  put "(setq-default indent-tabs-mode nil)" and "(setq tab-width 8)" in your .emacs file.
 * Usually indent with 3 spaces.
-** Vi tip: put "set shiftwidth=3 autoindent" in your .vimrc file.
-** Emacs tip: ''any emacs user knows?''
+    * Vi tip: put "set shiftwidth=3 autoindent" in your .vimrc file.
+    * Emacs tip: ''any emacs user knows?''
 * Avoid accented characters in source files, since we all use different default encodings!  Thus, "Majeste" and "langagieres" should be written (incorrectly, it is true) without their accent in source code.  Exception: source files for language specific processing where the encoding is semantically significant and used consistently in code, data and/or comments, such as utokenize.pl and tokenize.pl.
 
 ### Unit testing

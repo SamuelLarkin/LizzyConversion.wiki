@@ -18,22 +18,22 @@ See file RELEASES for full details. See also `doc/PortageAPIComparison.pdf` for 
 * [RequiredPriorKnowledge](PORTAGE_sharedKnowledgePrerequisites)
 * [WhereToFindThings](PORTAGE_sharedWhereToFindThings)
 * [TextProcessing](PORTAGE_sharedTextProcessing)
-** [Extracting_corpora_from_a_TMX](TMXProcessing)
+    * [Extracting_corpora_from_a_TMX](TMXProcessing)
 * File Formats
-** [TextFileFormats](PORTAGE_sharedFileFormats)
-** [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)
+    * [TextFileFormats](PORTAGE_sharedFileFormats)
+    * [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)
 * Training
-** [ConstructingModels](PORTAGE_sharedTrainingModels)
-*** [LanguageModels](PORTAGE_sharedTrainingLanguageModels)
-*** [OtherModels](PORTAGE_sharedTrainingOtherModels)
-*** TightlyPackedTries
-** [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights) 
+    * [ConstructingModels](PORTAGE_sharedTrainingModels)
+        * [LanguageModels](PORTAGE_sharedTrainingLanguageModels)
+        * [OtherModels](PORTAGE_sharedTrainingOtherModels)
+        * TightlyPackedTries
+    * [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights) 
 * [Translating](PORTAGE_sharedTranslating)
-** [Decoding](PORTAGE_sharedTranslatingDecoding)
-** [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
-** [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
-** Detailed notes on [TheDecoderSearchAlgorithmsAndDataStructures](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
-** Notes about UsingPhrasetablesInCanoe
+    * [Decoding](PORTAGE_sharedTranslatingDecoding)
+    * [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
+    * [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
+    * Detailed notes on [TheDecoderSearchAlgorithmsAndDataStructures](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
+    * Notes about UsingPhrasetablesInCanoe
 * [Evaluation](PORTAGE_sharedEvaluation)
 * ConfidenceEstimation
 * [PerformanceConsiderations](PORTAGE_sharedPerformanceConsiderations)
@@ -41,9 +41,9 @@ See file RELEASES for full details. See also `doc/PortageAPIComparison.pdf` for 
 * PortageLiveManual
 * PortageLiveCustomizationPlugins
 * [ProgrammerReference](PORTAGE_sharedProgrammerReference)
-** [WritingCode](PORTAGE_sharedWritingCode)
-** [UsingMake](PORTAGE_sharedMakeNotes) (detailed notes)
-** [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
+    * [WritingCode](PORTAGE_sharedWritingCode)
+    * [UsingMake](PORTAGE_sharedMakeNotes) (detailed notes)
+    * [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
 * [AnnotatedBibliography](PORTAGE_sharedAnnotatedBibliography)
 * [RequirementsForTrainingAMidSizeSystem](TrainingEuroparl)
 * [FrequentlyAskedQuestions](PORTAGE_sharedFAQ)

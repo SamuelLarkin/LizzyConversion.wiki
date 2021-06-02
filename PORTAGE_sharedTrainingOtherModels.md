@@ -9,11 +9,11 @@ Next: TightlyPackedTries
 ## Training: Constructing Other Models
 
 * [TranslationModels#TranslationModels](PORTAGE_sharedTrainingOtherModels)
-** [Phrase_tables_based_on_IBM2_word_alignment_models#PhrasetablesbasedonIBM2wordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
-** [Phrase_tables_based_on_HMM_word_alignment_models#PhrasetablesbasedonHMMwordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
-** [Phrase_tables_based_on_IBM4_word_alignment_models#PhrasetablesbasedonIBM4wordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
-** [Merged_phrase_tables#Mergedphrasetables](PORTAGE_sharedTrainingOtherModels)
-** [TheTPPT_format#TheTPPTformat](PORTAGE_sharedTrainingOtherModels)
+    * [Phrase_tables_based_on_IBM2_word_alignment_models#PhrasetablesbasedonIBM2wordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
+    * [Phrase_tables_based_on_HMM_word_alignment_models#PhrasetablesbasedonHMMwordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
+    * [Phrase_tables_based_on_IBM4_word_alignment_models#PhrasetablesbasedonIBM4wordalignmentmodels](PORTAGE_sharedTrainingOtherModels)
+    * [Merged_phrase_tables#Mergedphrasetables](PORTAGE_sharedTrainingOtherModels)
+    * [TheTPPT_format#TheTPPTformat](PORTAGE_sharedTrainingOtherModels)
 * [LexicalizedDistortionModels#LexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
 * [HierarchicalLexicalizedDistortionModels#HierarchicalLexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels)
 * [''']('''New) [SparseModels#SparseModels](PORTAGE_sharedTrainingOtherModels)

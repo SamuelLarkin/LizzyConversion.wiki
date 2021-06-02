@@ -84,9 +84,9 @@ for fr->en systems, assuming you place English in the first column, use this com
  `fixed_term2tm.pl -source_column=2 -source=fr -target=en fixedTerms | sort --unique > tm`
 
 * the example file above, compiled, will look like this if things worked correctly:
-** en->fr:
+    * en->fr:
  this is a pointless term ||| <FT target="ce terme est inutile">this is a pointless term</FT> ||| 1 1
-** fr->en:
+    * fr->en:
  ce terme est inutile ||| <FT target="this is a pointless term">ce terme est inutile</FT> ||| 1 1
 
 

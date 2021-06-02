@@ -12,7 +12,7 @@ Optimizing weights means tuning a relatively small set of parameters that contro
 
 * [OptimizingDecodingWeights#OptimizingWeightsforCanoeDecoding](PORTAGE_sharedTrainingOptimizingWeights)
 * [OptimizingRescoringWeights#OptimizingWeightsforRescoring](PORTAGE_sharedTrainingOptimizingWeights)
-** [RescoringScript#RescoringScript](PORTAGE_sharedTrainingOptimizingWeights)
+    * [RescoringScript#RescoringScript](PORTAGE_sharedTrainingOptimizingWeights)
 
 ### Optimizing Weights for Canoe Decoding
 
@@ -162,11 +162,11 @@ The learned weights are put into `rescore-model.rat`:
 Here are some detailed notes on using `rescore.py`:
 
 * Intermediate files containing nbest lists and feature values are generated (in compressed format). These are not automatically removed, because they can be useful for training other rescoring models on the same source text. To avoid collisions, these files are placed in a directory intended to be unique to the current source file and the chosen n-best list size: it contains the `-msrc` argument if specified, otherwise the name of the source file. The intermediate files are:
-** ''workdir''/1best - the single-best canoe translation 
-** ''workdir''/nbest.gz - fixed-size nbest lists, one per source sentence
-** ''workdir''/ffvals.gz - feature values for the "small" set, line-aligned with the nbest lists
-** ''workdir''/ff* - values for individual features not in the "small" set, line-aligned with the nbest lists
-** ''workdir''/pal.gz - phrase-alignment info, line-aligned with the nbest lists
+    * ''workdir''/1best - the single-best canoe translation 
+    * ''workdir''/nbest.gz - fixed-size nbest lists, one per source sentence
+    * ''workdir''/ffvals.gz - feature values for the "small" set, line-aligned with the nbest lists
+    * ''workdir''/ff* - values for individual features not in the "small" set, line-aligned with the nbest lists
+    * ''workdir''/pal.gz - phrase-alignment info, line-aligned with the nbest lists
 
 * `rescore.py` requires the tokenized input text with and without rules.  The version with rules (as created by `canoe-escapes.pl -add` if you don't use rules) is passed via the `-msrc` option, while the version without rules is the first position argument, provided after all the options and before the references.  The references must contain normal tokenized text, without rules.
 

@@ -33,15 +33,15 @@ for the purposes of filtering low-probability pairs. Here
 are the possibilities:
 
 * using only backward tables (obsolete):
-** each table is a feature in the loglinear model, and is assigned a weight 
-** filtering is performed by ranking translations of each source phrase according to a weighted sum of its probabilities in each table
+    * each table is a feature in the loglinear model, and is assigned a weight 
+    * filtering is performed by ranking translations of each source phrase according to a weighted sum of its probabilities in each table
 
 * using paired backward/forward tables: 
-** each backward table is a feature in the loglinear model, and is assigned a weight 
-** forward tables are not features in the loglinear model unless an initial set of weights for them is given with the `-weight-f` switch, or the `-use-ftm` switch is used
-** filtering is performed by ranking translations of each source phrase according to a weighted sum that depends on whether forward weights are used: 
-*** if so, forward weights are applied to forward probabilities by default; but the `-ttable-prune-type` switch can be used to select an alternate strategy: either backward weights with forward probabilities, or all weights with all probabilities 
-*** if not, backward weights are applied to forward probabilities
+    * each backward table is a feature in the loglinear model, and is assigned a weight 
+    * forward tables are not features in the loglinear model unless an initial set of weights for them is given with the `-weight-f` switch, or the `-use-ftm` switch is used
+    * filtering is performed by ranking translations of each source phrase according to a weighted sum that depends on whether forward weights are used: 
+        * if so, forward weights are applied to forward probabilities by default; but the `-ttable-prune-type` switch can be used to select an alternate strategy: either backward weights with forward probabilities, or all weights with all probabilities 
+        * if not, backward weights are applied to forward probabilities
 
 Each line in a forward phrase table follows this format:
 | target ||| source ||| p(target|source)
