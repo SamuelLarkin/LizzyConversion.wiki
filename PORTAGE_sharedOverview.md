@@ -1,7 +1,7 @@
 Up: [PortageII](PortageMachineTranslation)
 Next: [Prerequisites](PORTAGE_sharedKnowledgePrerequisites)
 
-------------
+******
 
 ''This page contains in-depth background information about SMT and the Portage project. It has not been updated since 2009. Although out of date in several ways, it is still presents the foundations current SMT technology is built on. To get started quickly, skip to the next page.''
 
@@ -24,7 +24,7 @@ The contents of this page are as follows:
 * [Metrics_forEvaluatingMTSystemPerformance#MetricsforEvaluatingMTSystemPerformance](PORTAGE_sharedOverview)
 * [TheMathematics_ofSMT#TheMathematicsofSMT](PORTAGE_sharedOverview)
 
-------------
+******
 
 ## History
 
@@ -135,7 +135,7 @@ Finally, we can add other information sources: see the part of the figure labele
 
 The above is a very high-level overview describing how our SMT system, Portage, currently works. For insight into the research (mainly performed by people outside our group) underlying this kind of SMT system, see our [AnnotatedBibliography.](PORTAGE_sharedAnnotatedBibliography) 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Next: [Prerequisites](PORTAGE_sharedKnowledgePrerequisites)

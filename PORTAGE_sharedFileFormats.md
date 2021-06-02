@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: TMXProcessing
 Next: [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)
 
--------------------------
+******
 
 ## Text File Formats
 
@@ -44,7 +44,7 @@ Rules of the mark-up language:
 
 Aligned text is text in which sentences in two translated files are put into correspondence. This is represented by synchronizing lines, so that the ith line in an English file is the translation of the ith line in the corresponding French file. Two aligned files therefore always have the same number of lines. Note that alignment can necessitate putting more than a single sentence on a line, removing explicit sentence-boundary information.
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: TMXProcessing

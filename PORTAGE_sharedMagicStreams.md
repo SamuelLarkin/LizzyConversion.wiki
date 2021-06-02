@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [Performance](PORTAGE_sharedPerformanceConsiderations)
 Next: [PortageLive](PortageLiveManual)
 
------------------------
+******
 
 ## Magic Streams
 
@@ -33,7 +33,7 @@ And what if you want to pipe two or more inputs to a PORTAGE shared program?  Yo
 |   -out5 "/dev/null"
 Here in4 will contain the first lines of `yourFile.txt` and out4 is going to be displayed on stdout.  NOTE that only one "-" as input can work correctly since every magic stream opened with "-" is attached to cin (stdin). Similarly, multiple output streams opened with "-" will yield mixed output on cout (stdout).
 
------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [Performance](PORTAGE_sharedPerformanceConsiderations)

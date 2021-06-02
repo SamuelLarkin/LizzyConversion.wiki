@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: ConfidenceEstimation
 Next: [MagicStreams](PORTAGE_sharedMagicStreams)
 
--------------------------
+******
 
 ## Memory Problems
 
@@ -80,7 +80,7 @@ We've done some experiments on the quality/speed tradeoff for French-English tra
 
 Rescoring is fairly expensive and does not always yield improvements in quality/BLEU score.  The cost of computing various rescoring features varies widely by feature, so your choice of features will also significantly affect total running time and memory requirements.
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: ConfidenceEstimation

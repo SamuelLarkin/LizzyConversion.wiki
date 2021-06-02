@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [UsingPhrasetables](UsingPhrasetablesInCanoe)
 Next: ConfidenceEstimation
 
--------------------------
+******
 
 ## Evaluation
 
@@ -38,7 +38,7 @@ For smoothing, NIST and Philipp Koehn treat 0 counts as such, yielding a BLEU sc
 Finally, most tools will tokenize your inputs (translation and references) or apply some kind of normalization, even if they were already tokenized before.  This might change the results slightly, either because tokenizing twice makes unwanted changes, or because their tokenizer doesn't make the same decisions ours (or yours) would make.  `bleumain` assumes the translation and references are already tokenized, and so it doesn't change the tokenization.  So you should provide tokenized translations and references to `bleumain`, rather than calling it on detokenized text.
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [UsingPhrasetables](UsingPhrasetablesInCanoe)

@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
 Next: [RequirementsForTrainingAMidSizeSystem](TrainingEuroparl)
 
---------
+******
 
 * [AGoodTextbook_aboutSMT#AGoodTextbookaboutStatisticalMachineTranslationSMT](PORTAGE_sharedAnnotatedBibliography)
 * Introductory Papers about SMT
@@ -479,7 +479,7 @@ We experimented with a drop-context approach to packing multiple amounts of cont
 In a BOLT Arabic > English setting, we evaluated the packed NNJM against a version where specialist NNJM''''''s were trained for each level of context.  The packed NNJM yields perplexity results comparable to those of specialized models at all levels of context except for no context (1-gram). Crucially, we have given up no power at the 4-gram level in order to pack these models together. We also evaluated the use of packed future costs in our phrase-based decoder. Again, we see only a small advantage for using specialized models, with nearly the same average model score. With the packed model requiring one fourth of the training time and one fourth of the space, and having no significant impact on performance, we recommend its usage in the calculation of future costs.
 
 
---------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)

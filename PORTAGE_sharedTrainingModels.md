@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)
 Down: [LanguageModels](PORTAGE_sharedTrainingLanguageModels)
 
--------------------------
+******
 
 '''Note:''' this section of the user manual presents all the different models you can use, but not how best to use them. The steps required to train PORTAGE shared following our current recommendations are automated in our experimental framework.  See `tutorial.pdf` in `framework` for details.
 
@@ -37,7 +37,7 @@ Here are the models you need to build to run PORTAGE shared:
 
 * TightlyPackedTries
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [WordAlignmentFormats](PORTAGE_sharedWordAlignmentFormats)

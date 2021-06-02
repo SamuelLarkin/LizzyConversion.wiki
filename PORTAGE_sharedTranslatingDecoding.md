@@ -1,7 +1,7 @@
 Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Next: [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
 
--------------------------
+******
 
 ## Translating: Decoding
 
@@ -19,7 +19,7 @@ If the source file contains
 Running canoe on the untuned model will yield very bad results, so don't do it unless you're working on a new optimization technique. The tuning procedure described in
 [OptimizingWeights#TrainingOptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights) sets optimized value for all the model weights. In general, the remaining parameters such as `beam-threshold` and `ttable-limit` control the trade-off between accuracy and speed: they should be set to values that give a good compromise between quality and speed for your application.
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Next: [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)

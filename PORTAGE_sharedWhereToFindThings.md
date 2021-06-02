@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation)
 Previous: [Prerequisites](PORTAGE_sharedKnowledgePrerequisites)
 Next: [TextProcessing](PORTAGE_sharedTextProcessing)
 
--------------------------
+******
 
 ## Getting Started
 
@@ -64,7 +64,7 @@ The `test-suite` directory contains a few test suites.
 `regress-small-voc` is an out-of-date regression test suite, previously used for assessing the impact of code changes.
 `rescoring-example` gives an out-of-date sample use of the rescoring tools in PORTAGE shared.  (The new `rescore.py` rescoring script brings together all the rescoring tools in an single, unified interface.)
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation)
 Previous: [Prerequisites](PORTAGE_sharedKnowledgePrerequisites)

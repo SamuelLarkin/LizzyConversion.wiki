@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [AnnotatedBibliography](PORTAGE_sharedAnnotatedBibliography)
 Next: [FrequentlyAskedQuestions](PORTAGE_sharedFAQ)
 
--------------------------
+******
 
 '''Warning''': this page is out of date, as the statistics were gathered years ago for Portage 1.4.2. Since then, machines are much faster, but PORTAGE shared is more complex. These statistics are still a potentially useful indication, but not necessarily reliable.
 
@@ -226,7 +226,7 @@ You can find out how much resources that was required by running the following c
 | 12G   total
 |
 
---------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [AnnotatedBibliography](PORTAGE_sharedAnnotatedBibliography)

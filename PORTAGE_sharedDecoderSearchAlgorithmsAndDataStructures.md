@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTransla
 Previous: [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
 Next: [UsingPhrasetables](UsingPhrasetablesInCanoe)
 
--------------------------
+******
 ## Caveat
 
 This page was written before the cube pruning decoder was written.  It describes the regular decoder.  The cube pruning decoder reuses most data structures and algorithms from the regular decoder, but changes how the search is performed and how the stacks are used.  See Huang and Chiang (ACL-2007) for a description of the cube pruning algorithm.
@@ -108,7 +108,7 @@ The path to each state in the phrase graph is not unique due to recombination. T
 
 The hypothesis stack should have all states pushed into it before any states are popped from it. The Boolean variable pop-Started in the Hypothesis-Stack class is used for this purpose.
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Previous: [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)

@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [TextFileFormats](PORTAGE_sharedFileFormats)
 Next: [ConstructingModels](PORTAGE_sharedTrainingModels)
 
--------------------------
+******
 
 ## Using Word Alignments
 
@@ -161,7 +161,7 @@ Warning: this format does not contain all alignment information.
 
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [TextFileFormats](PORTAGE_sharedFileFormats)

@@ -1,7 +1,7 @@
 Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingModels)
 Next: [OtherModels](PORTAGE_sharedTrainingOtherModels)
 
--------------------------
+******
 
 '''Note:''' this section of the user manual presents all the different language models you can use, but not how best to use them. The steps required to train PORTAGE shared following our current recommendations are automated in our experimental framework.  See `tutorial.pdf` in `framework` for details.
 
@@ -169,7 +169,7 @@ To train coarse LM''''''s, you must be using our framework. They are now enabled
 The coarse Bi''''''LM feature is a language model that takes into account both the source and target language, looking at coarse classes of words instead of individual words, potentially improving translation quality ([Stewart_et_al2014#Stewartetal2014](PORTAGE_sharedAnnotatedBibliography)). Training of these models requires the framework, as it is fairly complex to do. With PORTAGE shared 3.0, we don't enable them by default, because they are fairly expensive and don't yield enough benefits. But you can still try them by uncommenting the line that read `USE_BILM = 1`.
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingModels)
 Next: [OtherModels](PORTAGE_sharedTrainingOtherModels)

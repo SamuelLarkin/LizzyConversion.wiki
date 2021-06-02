@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation)
 Previous: [Background](PORTAGE_sharedOverview)
 Next: [WhereToFindThings](PORTAGE_sharedWhereToFindThings)
 
--------------------------
+******
 
 Here is a list of topics you will need to know before you get started.  These are tools we expect you will use when you work with PORTAGE shared.  This list is not exhaustive, but covers a lot of the important things.
 
@@ -22,7 +22,7 @@ Advanced topics:
 * Writing bash shell scripts with some control structures such as if, while, for.  Such scripts can be used to manage running a number of different experiments without having to manually launch each one, for example.
 * Sed and maybe Perl: these languages are not strictly required, but you may need them as your project advances.  For example, you might use them to perform custom pre-processing or post-processing for corpora or translation memories that have unusual characteristics.
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation)
 Previous: [Background](PORTAGE_sharedOverview)

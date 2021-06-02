@@ -1,7 +1,7 @@
 Up: [PortageII](PortageMachineTranslation)
 Previous: [RequirementsForTrainingAMidSizeSystem](TrainingEuroparl)
 
--------------------------
+******
 
 ## Frequently Asked Questions
 
@@ -46,7 +46,7 @@ If you have some translations from the new domain/client, there are ways of trai
 
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [RequirementsForTrainingAMidSizeSystem](TrainingEuroparl)

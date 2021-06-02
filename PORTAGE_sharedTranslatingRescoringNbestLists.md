@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslat
 Previous: [Decoding](PORTAGE_sharedTranslatingDecoding)
 Next: [Postprocessing](PORTAGE_sharedTranslatingPostprocessing)
 
--------------------------
+******
 
 ## Translating: Rescoring Nbest Lists
 
@@ -17,7 +17,7 @@ Like for training a rescoring model, the `rescore.py` script can be used to run 
 Note that the nbest list size (1000 in this example) should match the size used for training, although this is not obligatory. Also, the reference files `text_en*.al` are optional; when they are provided, rat will write the BLEU score for the final rescored translation to its standard output.
 
 
--------------------
+******
 
 Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Previous: [Decoding](PORTAGE_sharedTranslatingDecoding)

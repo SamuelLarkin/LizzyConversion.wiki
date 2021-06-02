@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: TightlyPackedTries
 Next: [Translating](PORTAGE_sharedTranslating)
 
--------------------------
+******
 
 '''Important note:''' these steps are automated following current best practice in our experimental framework.  See `tutorial.pdf` in `framework` for details.
 
@@ -175,7 +175,7 @@ Here are some detailed notes on using `rescore.py`:
 * `rescore.py` has 3 special tokens you can use in the model file: <src>, <ffval-wts> and <pfx>.  Leave them verbatim in your model if `rescore_train -H` says they are needed for a feature - `rescore.py` will substitute them as necessary.  See `rescore.py -h` for details. 
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: TightlyPackedTries

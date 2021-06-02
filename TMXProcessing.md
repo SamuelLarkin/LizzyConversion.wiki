@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 / [TextProcessing](PORTAGE_sharedTextProcessing)
 Next: [TextFileFormats](PORTAGE_sharedFileFormats)
 
--------------------------
+******
 
 ## The tmx-prepro module
 
@@ -122,7 +122,7 @@ If xmllint returns any warnings, fix them before retrying tmx2lfl.pl.
 In the past, we have encountered problems with TMX files having embedded ASCII control characters and various problems such as the ones described above. Our `tmx-prepro` module automates replacing ASCII control characters by legal XML characters before extracting text from TMX files. It also automates cleaning up the output text using `clean-utf8-text.pl`, to get results that are more usable.
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 / [TextProcessing](PORTAGE_sharedTextProcessing)

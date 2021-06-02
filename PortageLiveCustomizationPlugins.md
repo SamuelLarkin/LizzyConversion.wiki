@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [PortageLive](PortageLiveManual)
 Next: [ForProgrammers](PORTAGE_sharedProgrammerReference)
 
------------------------
+******
 
 ## Portage''''Live Customization using Plugins
 
@@ -90,7 +90,7 @@ for fr->en systems, assuming you place English in the first column, use this com
  ce terme est inutile ||| <FT target="this is a pointless term">ce terme est inutile</FT> ||| 1 1
 
 
------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [PortageLive](PortageLiveManual)

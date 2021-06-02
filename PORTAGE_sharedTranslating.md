@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation)
 Previous: [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights)
 Down: [Decoding](PORTAGE_sharedTranslatingDecoding)
 
--------------------------
+******
 
 '''Note:''' this section does not reflect current best practice. The whole translation pipeline is now automated in our experimental framework for translation during training, and in script `translate.pl` for use in Portage''''''Live.  Please read `tutorial.pdf` in `framework` and the PortageLiveManual.
 
@@ -20,7 +20,7 @@ Source texts to be translated by PORTAGE shared must be in
 * Detailed notes on [TheDecoderSearchAlgorithmsAndDataStructures](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
 * Notes about UsingPhrasetablesInCanoe
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation)
 Previous: [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights)

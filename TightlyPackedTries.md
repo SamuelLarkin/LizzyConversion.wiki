@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingMode
 Previous: [TrainingOtherModels](PORTAGE_sharedTrainingOtherModels)
 Next: [OptimizingWeights](PORTAGE_sharedTrainingOptimizingWeights)
 
-----
+******
 
 ## Tightly Packed Tries
 
@@ -31,7 +31,7 @@ Memory_mapping_Tightly_Packed_Tries_and_Suffix_Arrays.pdf.
 * Building [TPPT_s#TheTPPTformat](PORTAGE_sharedTrainingOtherModels) with `textpt2tppt.sh`.
 * Building [TPLDM_s#LexicalizedDistortionModels](PORTAGE_sharedTrainingOtherModels) with `textldm2tpldm.sh`.
 
-----
+******
 
 Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingModels)
 Previous: [TrainingOtherModels](PORTAGE_sharedTrainingOtherModels)

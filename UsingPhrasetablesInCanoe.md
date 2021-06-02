@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslat
 Previous: [DecoderAlgorithms](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
 Next: [Evaluation](PORTAGE_sharedEvaluation)
 
--------------------------
+******
 
 ## Using phrase tables in canoe
 
@@ -96,7 +96,7 @@ When combining multiple TPPT''''s, the weights are assigned just like when using
 When combining multi-prob phrase tables with TPPT''''s,
 the weights for the multi-prob phrase tables come first, then those for the TPPT''''s.
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Previous: [DecoderAlgorithms](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)

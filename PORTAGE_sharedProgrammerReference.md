@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: PortageLiveCustomizationPlugins
 Down: [WritingCode](PORTAGE_sharedWritingCode)
 
--------------------------
+******
 
 
 * [WritingCode](PORTAGE_sharedWritingCode)
@@ -10,7 +10,7 @@ Down: [WritingCode](PORTAGE_sharedWritingCode)
 * [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: PortageLiveCustomizationPlugins

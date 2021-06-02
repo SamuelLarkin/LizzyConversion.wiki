@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingMode
 Previous: [LanguageModels](PORTAGE_sharedTrainingLanguageModels)
 Next: TightlyPackedTries
 
--------------------------
+******
 
 '''Note:''' this section of the user manual presents all the different models you can use, but not how best to use them. The steps required to train PORTAGE shared following our current recommendations are automated in our experimental framework.  See `tutorial.pdf` in `framework` for details.
 
@@ -158,7 +158,7 @@ There are three ways to add a bitext lexicon to a system.
 # Apply your lexicon as rules in your source text that you want to translate.  A rule has the following form: <NPPP english="target phrase" prob="1.0">source phrase</NPPP>.  If you want canoe to apply rules strictly, make sure your `canoe.ini` doesn't have `[bypass-marked]`.  If you want to allow canoe to also consider phrases from phrase tables then include `[bypass-marked]` in your `canoe.ini`.  For this approach to work well, you have to be highly confident that your rules are accurate and unambiguous.  In particular, you should avoid using this method for words that have a given sense in your lexicon, but can also be general language words with a different sense or different translations.
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation) / [Models](PORTAGE_sharedTrainingModels)
 Previous: [LanguageModels](PORTAGE_sharedTrainingLanguageModels)

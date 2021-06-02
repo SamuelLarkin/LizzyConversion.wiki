@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProg
 Previous: [WritingCode](PORTAGE_sharedWritingCode)
 Next: [ProgrammingGuidelines](PORTAGE_sharedProgrammingGuidelines)
 
--------
+******
 
 Some notes about using GNU make for the PORTAGE shared project.
 
@@ -43,7 +43,7 @@ For example:
 |make tm/train_ibm
 Caveat: do not specify more than one such target at a time - running "`make -j 5 tm/train_ibm canoe/canoe`" will most likely corrupt compiled files in your sandbox and require a "`make clean`" to recover.  Run these two sequentially instead: "`make tm/train_ibm canoe/canoe`" (no `-j`) or "`make -j 5 tm/train_ibm; make -j 5 canoe/canoe`".
 
---------
+******
 
 Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProgrammerReference)
 Previous: [WritingCode](PORTAGE_sharedWritingCode)

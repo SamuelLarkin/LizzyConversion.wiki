@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslat
 Previous: [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)
 Next: [DecoderAlgorithms](PORTAGE_sharedDecoderSearchAlgorithmsAndDataStructures)
 
-------------------
+******
 
 ## Translating: Postprocessing
 
@@ -28,7 +28,7 @@ The second and last step in the processing chain is detokenization, to convert t
 
 For French, add the option `-lang=fr`.
 
-------------------
+******
 
 Up [PortageII](PortageMachineTranslation) / [Translating](PORTAGE_sharedTranslating)
 Previous: [RescoringNbestLists](PORTAGE_sharedTranslatingRescoringNbestLists)

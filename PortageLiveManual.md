@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation)
 Previous: [MagicStreams](PORTAGE_sharedMagicStreams)
 Next: PortageLiveCustomizationPlugins
 
------------------------
+******
 
 
 ## Portage''''Live User/Trainer Manual
@@ -182,7 +182,7 @@ The best choice will depend on what you are most familiar with and what tools ar
 
 If you need to extend the function call, you can do so through our API.  You should modify `PortageLiveAPI.php` and `PortageLiveAPI.wsdl` to meet your needs.  You must be familiar with the creation of web services to do this.  Similarly, you can modify the actual call in the CGI script to suit your needs.  In all cases, you can get started by looking for the call to `translate.pl` or `soap-translate.sh`.
 
------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation)
 Previous: [MagicStreams](PORTAGE_sharedMagicStreams)

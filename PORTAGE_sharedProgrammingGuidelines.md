@@ -2,7 +2,7 @@ Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProg
 Previous: [UsingMake](PORTAGE_sharedMakeNotes)
 Next: [AnnotatedBibliography](PORTAGE_sharedAnnotatedBibliography)
 
--------------------------
+******
 
 ## Programming Guidelines
 
@@ -93,7 +93,7 @@ Every program should produce a useful help message when invoked with `-h`.  This
 |  -opt3 XYZ  do something with XYZ
 
 
--------------------------
+******
 
 
 Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProgrammerReference)

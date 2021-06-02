@@ -1,7 +1,7 @@
 Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProgrammerReference)
 Next: [UsingMake](PORTAGE_sharedMakeNotes)
 
--------------------------
+******
 
 ## Writing Code
 
@@ -57,7 +57,7 @@ incorporate your changes into the core and make it available to other
 PORTAGE shared licensees, if your PORTAGE shared license agreement has clauses to that effect.
 
 
--------------------------
+******
 
 Up: [PortageII](PortageMachineTranslation) / [ForProgrammers](PORTAGE_sharedProgrammerReference)
 Next: [UsingMake](PORTAGE_sharedMakeNotes)

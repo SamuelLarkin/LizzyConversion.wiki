@@ -2,7 +2,7 @@ Up [PortageII](PortageMachineTranslation)
 Previous: [WhereToFindThings](PORTAGE_sharedWhereToFindThings)
 Down: TMXProcessing
 
--------------------------
+******
 
 '''Note:''' Except for the extraction of text from TMX files and sentence alignment, all the steps described here are automated in our experimental framework. Please read `tutorial.pdf` in `framework` for details.
 
@@ -102,7 +102,7 @@ The main exception is TMX files: the standard says they can be encoded in either
 However, it is still noteworthy that except for pre- and post-processing (such as text clean up, lowercasing, tokenizing, detokenizing), the core programs in PORTAGE shared treat the data as a byte stream, and are encoding agnostic. They care only that the space, tab and newline characters be encoded using their single-byte ASCII representation. Thus, these core programs support all iso-latin-N encodings, cp-1252, utf-8, the GB encodings for Chinese, but not utf-16/ucs-2 nor utf-32/ucs-4.
 
 
--------------------------
+******
 
 Up [PortageII](PortageMachineTranslation)
 Previous: [WhereToFindThings](PORTAGE_sharedWhereToFindThings)
